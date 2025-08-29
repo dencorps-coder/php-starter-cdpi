@@ -9,7 +9,10 @@ function parse_request_url() {
     $url = rtrim($url, '/');
     $url = filter_var($url, FILTER_SANITIZE_URL);
     if (empty($url)) {
-        return ['controller' => 'home', 'action' => 'index', 'params' => []];
+        return ['controller' => 'home',
+                'action' => 'index', 
+                'params' => []
+            ];
     }
     
     $url_parts = explode('/', $url);
