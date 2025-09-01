@@ -1,0 +1,60 @@
+<div class="page-header">
+   <div class="container">
+      <h1><?php e($title); ?></h1>
+   </div>
+</div>
+
+<section class="content">
+   <div class="container">
+      <form method="POST" class="create-form">
+
+         <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
+
+         <div class="form-group">
+            <label for="image">Image</label>
+            <input type="file" id="image" name="image" required>
+         </div>
+
+         <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required placeholder="Media Title"
+               value="<?php echo escape(post('title', '')) ?>">
+         </div>
+
+         <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" required placeholder="Media Description"
+               value="<?php echo escape(post('description', '')) ?>"></textarea>
+         </div>
+         
+         <div class="form-group">
+            <select name="type" id="type">
+               <option value="Movie">Movie</option>
+               <option value="Game">Game</option>
+               <option value="Book">Book</option>
+            </select>
+         </div>
+
+         <div class="form-group">
+            <select name="genre" id="genre">
+               <option value="action">Action</option>
+               <option value="fantasy">Fantasy</option>
+               <option value="sci-fi">Sci-Fi</option>
+               <option value="horror">Horror</option>
+               <option value="crime">Crime</option>
+               <option value="rpg">RPG</option>
+               <option value="fps">FPS</option>
+               <option value="mmo">MMO</option>
+               <option value="strategy">Strategy</option>
+               <option value="romance">Romance</option>
+               <option value="history">History</option>
+               <option value="biography">Biography</option>
+               <option value="documentary">Documentary</option>
+            </select>
+         </div>
+
+         <button type="reset" class="btn btn-secondary">Reset</button>
+         <button type="submit" class="btn btn-primary">Create</button>
+      </form>
+   </div>
+</section>
