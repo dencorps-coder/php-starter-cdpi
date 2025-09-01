@@ -7,7 +7,7 @@ define('DB_PASS', 'root');
 define('DB_CHARSET', 'utf8');
 
 // Configuration générale de l'application
-define('BASE_URL', 'http://localhost:5549/php-starter-cdpi/public');
+define('BASE_URL', 'http://localhost/php-starter-cdpi/public');
 define('APP_NAME', 'PHP MVC Starter');
 define('APP_VERSION', '1.0.0');
 
