@@ -17,7 +17,7 @@ function is_valid_platform($platform)
 function is_valid_min_age($age)
 {
     if ($age === null) return true; //null dans le schema 
-    $allowed = ['3', '7', '12', '18'];
+    $allowed = ['3', '7', '12', '16', '18'];
     return in_array($age, $allowed, true);
 }
 
@@ -25,15 +25,12 @@ function is_valid_min_age($age)
 function get_game_by_id($id)
 {
     $query = "SELECT * FROM games WHERE id = ? LIMIT 1";
-    return db_select_one($query[$id]);
+    return db_select_one($query, [$id]);
 }
 
 // Créer un nouveau jeu dans la table "games"
-function create_game($media_id, $platform = null
-/**peut créer un jeu sans préciser la platform */
-, $studio, $minimum_age = null)
-{
-    if (is_valid_platform($platform) || !is_valide_min_age($minimum_age)) {
+function create_game($media_id, $platform, $studio, $minimum_age = null) {
+    if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
         return false;
     }
 
@@ -43,4 +40,20 @@ function create_game($media_id, $platform = null
     }
 
     return false;
+}
+
+// Met un jeu à jour
+function update_game($id, $media_id, $platform, $studio, $minimum_age) {
+    if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
+        return false;
+    }
+
+    $query = "UPDATE games SET media_id = ?, studio = ?, minimum_age = ? WHERE id = ?";
+    return db_execute($query, [$media_id, $platform, $studio, $minimum_age, $id]);
+}
+
+// Supprimer un jeu
+function delete_game($id) {
+    $query = "DELETE FROM games WHERE id = ?";
+    return db_execute($query[$id]);
 }
