@@ -26,7 +26,7 @@
             <textarea id="description" name="description" required placeholder="Media Description"
                value="<?php echo escape(post('description', '')) ?>"></textarea>
          </div>
-         
+
          <div class="form-group">
             <select name="type" id="type">
                <option value="Movie">Movie</option>
@@ -51,6 +51,33 @@
                <option value="biography">Biography</option>
                <option value="documentary">Documentary</option>
             </select>
+         </div>
+
+         <!-- Book-specific fields -->
+         <div class="form-group type-specific type-book" style="display: none;">
+            <label for="isbn">ISBN</label>
+            <input type="text" id="isbn" name="isbn" placeholder="ISBN number">
+
+            <label for="pages">Page Number</label>
+            <input type="number" id="pages" name="pages" placeholder="Number of pages">
+         </div>
+
+         <!-- Movie-specific fields -->
+         <div class="form-group type-specific type-movie" style="display: none;">
+            <label for="length">Length (minutes)</label>
+            <input type="number" id="length" name="length" placeholder="Length in minutes">
+
+            <label for="director">Director</label>
+            <input type="text" id="director" name="director" placeholder="Director name">
+         </div>
+
+         <!-- Game-specific fields -->
+         <div class="form-group type-specific type-game" style="display: none;">
+            <label for="platform">Platform</label>
+            <input type="text" id="platform" name="platform" placeholder="Platform (PC, PS5, Xbox, etc.)">
+
+            <label for="studio">Studio</label>
+            <input type="text" id="studio" name="studio" placeholder="Game Studio">
          </div>
 
          <button type="reset" class="btn btn-secondary">Reset</button>
