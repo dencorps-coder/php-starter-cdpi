@@ -2,7 +2,7 @@
 
 // Modèle pour les jeux (games)
 
-/*Ces fonctions ne touchent pas la DB ;
+/*La fonctions "is_valid_platform" et "is_valid_min_age" ne touchent pas la DB,
  elles servent à rester cohérent et éviter des valeurs hors énum.*/
 
 // Valide la platform (ENUM)
@@ -22,14 +22,25 @@ function is_valid_min_age($age)
 }
 
 // Récupère un jeu par son id
-function get_game_by_id($id){
+function get_game_by_id($id)
+{
     $query = "SELECT * FROM games WHERE id = ? LIMIT 1";
     return db_select_one($query[$id]);
 }
 
-// Récupère un jeu par son média
-function get_media_by_id($media_id){
-    $query = "SELECT * FROM games WHERE id = ? LIMIT 1";
-    return db_select_one($query[$media_id]);
-}
+// Créer un nouveau jeu dans la table "games"
+function create_game($media_id, $platform = null
+/**peut créer un jeu sans préciser la platform */
+, $studio, $minimum_age = null)
+{
+    if (is_valid_platform($platform) || !is_valide_min_age($minimum_age)) {
+        return false;
+    }
 
+    $query = "INSERT INTO games (media_id, platform, studio, minimum_age) VALUES (?, ?, ?, ?)";
+    if (db_execute($query, [$media_id, $platform, $studio, $minimum_age])) {
+        return db_last_insert_id();
+    }
+
+    return false;
+}
