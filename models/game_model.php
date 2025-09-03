@@ -29,7 +29,7 @@ function get_game_by_id($id)
 }
 
 // Créer un nouveau jeu dans la table "games"
-function create_game($media_id, $platform, $studio, $minimum_age = null) {
+function create_game($media_id, $platform, $studio, $minimum_age) {
     if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
         return false;
     }
@@ -48,7 +48,7 @@ function update_game($id, $media_id, $platform, $studio, $minimum_age) {
         return false;
     }
 
-    $query = "UPDATE games SET media_id = ?, studio = ?, minimum_age = ? WHERE id = ?";
+    $query = "UPDATE games SET media_id = ?, platform = ?, studio = ?, minimum_age = ? WHERE id = ?";
     return db_execute($query, [$media_id, $platform, $studio, $minimum_age, $id]);
 }
 
