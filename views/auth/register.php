@@ -9,10 +9,17 @@
             <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
             
             <div class="form-group">
-                <label for="name">Nom complet</label>
-                <input type="text" id="name" name="name" required 
-                       value="<?php echo escape(post('name', '')); ?>"
-                       placeholder="Votre nom complet">
+                <label for="last_name">Nom</label>
+                <input type="text" id="last_name" name="last_name" required 
+                       value="<?php echo escape(post('last_name', '')); ?>"
+                       placeholder="Votre nom">
+            </div>
+
+            <div class="form-group">
+                <label for="first_name">Prénom</label>
+                <input type="text" id="first_name" name="first_name" required 
+                       value="<?php echo escape(post('first_name', '')); ?>"
+                       placeholder="Votre prénom">
             </div>
             
             <div class="form-group">
