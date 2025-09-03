@@ -57,3 +57,26 @@ function delete_game($id) {
     $query = "DELETE FROM games WHERE id = ?";
     return db_execute($query[$id]);
 }
+
+// Liste des jeux par plateforme
+function get_games_by_platform($platform, $limit = null, $offset = 0) {
+    (!is_valid_platform($platform)) {
+        return[]; 
+    }
+    $query = "SELECT id, media_id, platform, studio, minimum_age FROM games WHERE platform = ORDER BY id DESC";
+    
+    if ($limit !== null) {
+        $query .= "LIMIT $offset, $limit";
+    }
+    return db_select($query, [$platform]);
+}
+
+// List des jeux par studio
+function get_games_by_studio($studio_id, $limit = null, $offset = 0) {
+    $query = "SELECT id, media_id, platform, studio, minimum_age FROM games WHERE studio = ? ORDER BY id DESC";
+
+    if ($limit !== null) {
+        $query .= "LIMIT $offset, limit";
+    }
+    return db_select($query, [$studio]);
+}
