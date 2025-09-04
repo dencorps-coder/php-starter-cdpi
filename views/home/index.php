@@ -1,54 +1,53 @@
-<div class="hero">
-    <div class="hero-content">
-        <h1><?php e($message); ?></h1>
-        <p class="hero-subtitle">Un starter kit PHP avec architecture MVC procédurale</p>
-        <?php if (!is_logged_in()): ?>
-            <div class="hero-buttons">
-                <a href="<?php echo url('auth/register'); ?>" class="btn btn-primary">Commencer</a>
-                <a href="<?php echo url('auth/login'); ?>" class="btn btn-secondary">Se connecter</a>
-            </div>
-        <?php else: ?>
-            <p class="welcome-message">
-                <i class="fas fa-user"></i> 
-                Bienvenue, <?php e($_SESSION['user_name']); ?> !
-            </p>
-        <?php endif; ?>
-    </div>
-</div>
-
-<section class="features">
+<section class="hero-home">
     <div class="container">
-        <h2>Fonctionnalités incluses</h2>
-        <div class="features-grid">
-            <?php foreach ($features as $feature): ?>
-                <div class="feature-card">
-                    <i class="fas fa-check-circle"></i>
-                    <h3><?php e($feature); ?></h3>
-                </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
+        <div class="hero-content">
 
-<section class="getting-started">
-    <div class="container">
-        <h2>Commencer rapidement</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-number">1</div>
-                <h3>Configuration</h3>
-                <p>Configurez votre base de données dans <code>config/database.php</code></p>
-            </div>
-            <div class="step">
-                <div class="step-number">2</div>
-                <h3>Développement</h3>
-                <p>Créez vos contrôleurs, modèles et vues dans leurs dossiers respectifs</p>
-            </div>
-            <div class="step">
-                <div class="step-number">3</div>
-                <h3>Déploiement</h3>
-                <p>Uploadez votre application sur votre serveur web</p>
-            </div>
+            <h1 class="hero-title">Médiathèque</h1>
+            <p class="hero-subtitle">Films, livres, jeux... tout à portée d'échange.</p>
+            <?php if (!is_logged_in()): ?>
         </div>
+    <?php else: ?>
+        <p class="welcome-message">
+            <i class="fas fa-user"></i> Bienvenue, <?php e($_SESSION['user_name']); ?> !
+        </p>
+    <?php endif; ?>
     </div>
-</section> 
+    <form class="search-form" method="GET" action="<?php echo url('search'); ?>">
+        <input type="text" name="q" placeholder="Recherche par titre" class="search-input">
+        <button type="submit" class="btn btn-pink">Rechercher</button>
+    </form>
+    </select>
+    <div class="media-categories">
+        <form class="filters-form" method="GET" action="<?php echo url('search'); ?>">
+          
+            <div class="media-categories">
+                <form class="filters-form" method="GET" action="<?php echo url('search'); ?>">
+                     <select name="type" class="filter-select">
+                        <option value="">Type de média</option>
+                        <option value="livre">Livres</option>
+                        <option value="film">Films</option>
+                        <option value="jeu">Jeux</option>
+                    </select>
+                    <select name="genre" class="filter-select">
+                        <option value="">Genre</option>
+                        <option value="action">Action</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="sci-fi">Science-fiction</option>
+                        <option value="rpg">RPG</option>
+                        <option value="fps">FPS</option>
+                        <option value="mmo">MMO</option>
+                        <option value="strategy">Stratégie</option>
+                        <option value="romance">Romance</option>
+                        <option value="history">Histoire</option>
+                        <option value="biographie">Biographie</option>
+                        <option value="documentary">Documentaire</option>
+                        <option value="horror">Horreur</option>
+                    </select>
+                   
+                    <select name="disponibilite" class="filter-select">
+                        <option value="">Tous</option>
+                        <option value="disponible">Disponible</option>
+                    </select>
+                    <button type="submit" class="btn btn-pink">Filtrer</button>
+                </form>
+            </div>

@@ -11,7 +11,9 @@
     <header class="header">
         <nav class="navbar">
             <div class="nav-brand">
-                <a href="<?php echo url(); ?>"><?php echo APP_NAME; ?></a>
+                <a href="<?php echo url(); ?>">
+                    <img src="<?php echo url('assets/images/logo.png'); ?>" alt="Logo" class="logo" style="height: 115px;px;vertical-align:middle;margin-right:10px;">
+                </a>
             </div>
             <ul class="nav-menu">
                 <li><a href="<?php echo url(); ?>">Accueil</a></li>
@@ -20,10 +22,9 @@
                 <?php if (is_logged_in()): ?>
                     <li><a href="<?php echo url('auth/logout'); ?>">Déconnexion</a></li>
                 <?php else: ?>
-                    <li><a href="<?php echo url('auth/login'); ?>">Connexion</a></li>
                     <li><a href="<?php echo url('auth/register'); ?>">Inscription</a></li>
-                    <li><a href="<?php echo url('auth/forgot-password2'); ?>">Mot de passe oublié fatima et morad</a></li>
                 <?php endif; ?>
+                <li><a href="<?php echo url('auth/login'); ?>" class="btn-mediatheque">Connexion</a></li>
             </ul>
         </nav>
     </header>
@@ -35,11 +36,18 @@
 
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?>. Tous droits réservés.</p>
-            <p>Version <?php echo APP_VERSION; ?></p>
+            <div class="footer-brand">
+                <img src="<?php echo url('assets/images/logo.png'); ?>" alt="Logo" class="logo" style="height:32px;vertical-align:middle;margin-right:8px;">
+                <span class="brand-title"><?php echo APP_NAME; ?></span>
+            </div>
+
+            <p class="footer-copy">&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?>. Tous droits réservés. | Version <?php echo APP_VERSION; ?></p>
         </div>
     </footer>
 
     <script src="<?php echo url('assets/js/app.js'); ?>"></script>
+    <script>
+        console.log("<?php echo url('assets/js/app.js'); ?>");
+    </script>
 </body>
-</html> 
+</html>
