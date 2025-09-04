@@ -41,5 +41,8 @@
     </footer>
 
     <script src="<?php echo url('assets/js/app.js'); ?>"></script>
+    <script>
+        console.log("<?php echo url('assets/js/app.js'); ?>");
+    </script>
 </body>
 </html> 

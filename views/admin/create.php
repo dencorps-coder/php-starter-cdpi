@@ -12,7 +12,7 @@
 
          <div class="form-group">
             <label for="image">Image</label>
-            <input type="file" id="image" name="image" required>
+            <input type="file" id="image" name="image">
          </div>
 
          <div class="form-group">
@@ -28,7 +28,9 @@
          </div>
 
          <div class="form-group">
+            <label for="type">Type:</label>
             <select name="type" id="type">
+               <option value="" selected disabled>Select Type</option>
                <option value="Movie">Movie</option>
                <option value="Game">Game</option>
                <option value="Book">Book</option>
@@ -36,7 +38,9 @@
          </div>
 
          <div class="form-group">
+            <label for="genre">Genre:</label>
             <select name="genre" id="genre">
+               <option value="" selected disabled>Select Genre</option>
                <option value="action">Action</option>
                <option value="fantasy">Fantasy</option>
                <option value="sci-fi">Sci-Fi</option>
@@ -51,6 +55,16 @@
                <option value="biography">Biography</option>
                <option value="documentary">Documentary</option>
             </select>
+         </div>
+
+         <div class="form-group">
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year" placeholder="Year">
+         </div>
+
+         <div class="form-group">
+            <label for="stock">Stock</label>
+            <input type="number" id="stock" name="stock" placeholder="Stock" min="1">
          </div>
 
          <!-- Book-specific fields -->
