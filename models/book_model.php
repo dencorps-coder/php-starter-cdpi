@@ -1,6 +1,6 @@
 <?php
 
-// Valide le nombre de pages (CHECK SQL impose entre 1 et 9999)
+// Valide le nombre de pages 
 function is_valid_page_nbr($page_nbr)
 {
     if ($page_nbr === null) return true;
@@ -8,7 +8,7 @@ function is_valid_page_nbr($page_nbr)
 }
 
 // Récupère un livre par son id
-function get_book_id($id)
+function get_book_by_id($id)
 {
     $query = "SELECT * FROM books WHERE id = ? LIMIT 1";
     return db_select_one($query, [$id]);
@@ -29,7 +29,7 @@ function create_book($media_id, $author, $isbn = null, $page_nbr = null, $image 
     }
 
     $query = "INSERT INTO books (media_id, author, isbn, page_nbr, image) VALUES (?, ?, ?, ?, ?)";
-    if (db_execute($query, [$media_id, $author, $isbn, $page_nbr])) {
+    if (db_execute($query, [$media_id, $author, $isbn, $page_nbr, $image])) {
         return db_last_insert_id();
     }
 
@@ -39,19 +39,19 @@ function create_book($media_id, $author, $isbn = null, $page_nbr = null, $image 
 // Met a jour un livre
 function update_book($id, $media_id, $author, $isbn = null, $page_nbr = null, $image = null)
 {
-    if (is_valid_page_nbr($page_nbr));
+    if (!is_valid_page_nbr($page_nbr)) {
     return false;
-}
-
-    $query = "UPDATE books SET media_id = ?, author = ?, isbn = ?, page_nbr = ?, image = ? WHERE id";
-    return db_execute($query, [$media_id, $author, $isbn, $page_nbr, $image, $id]) {
-
     }
 
+
+    $query = "UPDATE books SET media_id = ?, author = ?, isbn = ?, page_nbr = ?, image = ? WHERE id = ?";
+    return db_execute($query, [$media_id, $author, $isbn, $page_nbr, $image, $id]);
+
+}
+
 // Supprime un livre
-function delete_book($id) {
+function delete_book($id) 
+{
     $query = "DELETE books WHERE id";
     return db_execute($query, [$id]);
 }
-
-
