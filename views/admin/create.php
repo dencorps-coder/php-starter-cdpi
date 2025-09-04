@@ -83,6 +83,14 @@
 
             <label for="director">Director</label>
             <input type="text" id="director" name="director" placeholder="Director name">
+
+            <label for="classification">Classification</label>
+            <select name="classification" id="classification">
+               <option value="" selected disabled>Select Classification</option>
+               <option value="12">12</option>
+               <option value="16">16</option>
+               <option value="18">18</option>
+            </select>
          </div>
 
          <!-- Game-specific fields -->
@@ -92,6 +100,16 @@
 
             <label for="studio">Studio</label>
             <input type="text" id="studio" name="studio" placeholder="Game Studio">
+
+            <label for="minimum_age">Minimum Age</label>
+            <select name="minimum_age" id="minimum_age">
+               <option value="" selected disabled>Select Minimum Age</option>
+               <option value="3">3</option>
+               <option value="7">7</option>
+               <option value="12">12</option>
+               <option value="16">16</option>
+               <option value="18">18</option>
+            </select>
          </div>
 
          <button type="reset" class="btn btn-secondary">Reset</button>

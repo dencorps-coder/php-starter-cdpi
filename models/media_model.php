@@ -22,3 +22,8 @@ function update_media($id, $title, $media_type, $media_genre, $year, $stock, $de
    }
    return false;
 }
+
+function get_all_media() {
+   $query = "SELECT * FROM medias";
+   return db_select($query);
+}

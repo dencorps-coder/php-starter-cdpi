@@ -22,20 +22,21 @@ function admin_create()
       $year = filter_input(INPUT_POST, 'year', FILTER_VALIDATE_INT);
       $stock = filter_input(INPUT_POST, 'stock', FILTER_VALIDATE_INT);
       $description = clean_input(post('description'));
-      $image = clean_input(post('image'));
 
-      if (empty($title) || empty($year) || empty($type) || empty($media_genre)) {
+      $image = upload_image($_FILES['image']) ?? null;
+
+      if (empty($title) || empty($year) || empty($media_type) || empty($media_genre)) {
          set_flash('error', 'Veuillez remplir les champs avec un astérisque');
       }
-      // else {
-      //    $media_id = create_media($title, $description, $type, $genre, $image, $year);
-      //    if ($media_id) {
-      //       set_flash('success', 'Media créé avec succès');
-      //       redirect('media/show/' . $media_id);
-      //    } else {
-      //       set_flash('error', 'Erreur lors de la création du media');
-      //    }
-      // }
+      else {
+         $media_id = create_media($title, $media_type, $media_genre, $year, $stock, $description, $image);
+         if ($media_id) {
+            set_flash('success', 'Media créé avec succès');
+            // redirect('admin/show/' . $media_id);
+         } else {
+            set_flash('error', 'Erreur lors de la création du media');
+         }
+      }
    }
    load_view_with_layout('admin/create', $data);
 }
