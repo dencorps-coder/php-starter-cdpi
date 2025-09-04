@@ -1,15 +1,23 @@
+
+
 /* Filtres sous la barre de recherche */
 .filters-section {
     display: flex;
     justify-content: center;
     margin-bottom: 2rem;
+    padding: 0 1rem;
 }
+
 .filters-form {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 1rem;
 }
+    .filters-form {
+        justify-content: center;
+        align-items: center;
+    }
 .filter-select {
     padding: 0.5rem 1rem;
     border-radius: 20px;
