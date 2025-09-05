@@ -40,17 +40,16 @@ function create_book($media_id, $author, $isbn = null, $page_nbr = null, $image 
 function update_book($id, $media_id, $author, $isbn = null, $page_nbr = null, $image = null)
 {
     if (!is_valid_page_nbr($page_nbr)) {
-    return false;
+        return false;
     }
 
 
     $query = "UPDATE books SET media_id = ?, author = ?, isbn = ?, page_nbr = ?, image = ? WHERE id = ?";
     return db_execute($query, [$media_id, $author, $isbn, $page_nbr, $image, $id]);
-
 }
 
 // Supprime un livre
-function delete_book($id) 
+function delete_book($id)
 {
     $query = "DELETE books WHERE id";
     return db_execute($query, [$id]);
