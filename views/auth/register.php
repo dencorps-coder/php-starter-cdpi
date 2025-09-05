@@ -1,45 +1,40 @@
-<div class="auth-bg">
-    <div class="auth-card">
-        <div class="auth-header">
-            <img src="<?php echo url('assets/images/logo.png'); ?>" alt="Logo" class="logo" style="height:48px;margin-bottom:1rem;">
-            <h1 class="auth-title"><?php e($title); ?></h1>
-            <p class="auth-subtitle">Créez votre compte</p>
+<section class="hero-home">
+    <div class="container register-container">
+        <div class="hero-content register-header">
+           <h1 class="hero-title">Bienvenue sur Médiathèque</h1>
+<p class="hero-subtitle">Inscrivez-vous et profitez de Médiathèque</p>
         </div>
-        <form method="POST" class="auth-form">
+        <form method="POST" class="auth-form register-form">
             <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
-            <div class="form-group">
-
-                <label for="last_name">Nom</label>
-                <input type="text" id="last_name" name="last_name" required 
-                       value="<?php echo escape(post('last_name', '')); ?>"
-                       placeholder="Votre nom">
-            </div>
-
-            <div class="form-group">
-                <label for="first_name">Prénom</label>
-                <input type="text" id="first_name" name="first_name" required 
-                       value="<?php echo escape(post('first_name', '')); ?>"
-                       placeholder="Votre prénom">
-
+            <div class="form-row register-form-row">
+                <div class="form-group">
+                    <label for="last_name">Nom</label>
+                    <input type="text" id="last_name" name="last_name" required value="<?php echo escape(post('last_name', '')); ?>" placeholder="Nom" class="register-input">
+                </div>
+                <div class="form-group">
+                    <label for="first_name">Prénom</label>
+                    <input type="text" id="first_name" name="first_name" required value="<?php echo escape(post('first_name', '')); ?>" placeholder="Prénom" class="register-input">
+                </div>
             </div>
             <div class="form-group">
-                <label for="email">Adresse email</label>
-                <input type="email" id="email" name="email" required value="<?php echo escape(post('email', '')); ?>" placeholder="votre@email.com">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required value="<?php echo escape(post('email', '')); ?>" placeholder="Email" class="register-input">
             </div>
             <div class="form-group">
-                <label for="password">Mot de passe</label>
-                <input type="password" id="password" name="password" required placeholder="Au moins 6 caractères">
+                <label for="password">Définir un mot de passe</label>
+                <input type="password" id="password" name="password" required placeholder="Définir un mot de passe" class="register-input">
             </div>
             <div class="form-group">
-                <label for="confirm_password">Confirmer le mot de passe</label>
-                <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirmez votre mot de passe">
+                <label for="confirm_password">Confirmez le mot de passe</label>
+                <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirmez le mot de passe" class="register-input">
             </div>
-            <button type="submit" class="btn btn-primary btn-full">
-                <i class="fas fa-user-plus"></i> S'inscrire
+            <button type="submit" class="btn-pink btn-full register-btn">
+                Register
             </button>
         </form>
-        <div class="auth-footer">
-            <p>Déjà un compte ? <a href="<?php echo url('auth/login'); ?>">Se connecter</a></p>
+        <div class="auth-footer register-footer">
+            <p>Déjà inscrit ? <a href="<?php echo url('auth/login'); ?>">Connectez-vous</a></p>
+
         </div>
     </div>
-</div>
+</section>

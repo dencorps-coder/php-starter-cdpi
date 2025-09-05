@@ -13,19 +13,11 @@
             <div class="error-icon">
                 <i class="fas fa-exclamation-triangle"></i>
             </div>
-            <h1>404</h1>
-            <h2>Page non trouvée</h2>
-            <p>Désolé, la page que vous recherchez n'existe pas ou a été déplacée.</p>
-            <div class="error-actions">
-                <a href="<?php echo url(); ?>" class="btn btn-primary">
-                    <i class="fas fa-home"></i>
-                    Retour à l'accueil
-                </a>
-                <button onclick="history.back()" class="btn btn-secondary">
-                    <i class="fas fa-arrow-left"></i>
-                    Page précédente
-                </button>
-            </div>
+            <h1 class="hero-title">404</h1>
+            <h2 class="hero-subtitle">Page non trouvée</h2>
+            <div class="error-404-actions" style="display:flex;gap:1rem;justify-content:center;margin-top:2rem;">
+                <a href="<?php echo url(); ?>" class="btn-pink"><i class="fas fa-home"></i> Retour à l'accueil</a>
+                
         </div>
     </div>
 </body>
