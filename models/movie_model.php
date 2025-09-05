@@ -82,7 +82,7 @@ function list_movies($page = 1, $per_page = 20)
     $offset = ($page - 1) * $per_page;
 
     $query = "SELECT * FROM movies ORDER BY id DESC LIMIT ? OFFSET ?";
-    return db_select_all($query, [$per_page, $offset]);
+    return db_select($query, [$per_page, $offset]);
 }
 
 // Compte total pour la pagination 
