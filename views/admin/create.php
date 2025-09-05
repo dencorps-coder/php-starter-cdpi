@@ -6,7 +6,7 @@
 
 <section class="content">
    <div class="container">
-      <form method="POST" class="create-form">
+      <form method="POST" class="create-form" enctype="multipart/form-data">
 
          <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
 
@@ -23,7 +23,7 @@
 
          <div class="form-group">
             <label for="description">Description</label>
-            <textarea id="description" name="description" required placeholder="Media Description"
+            <textarea id="description" name="description" placeholder="Media Description"
                value="<?php echo escape(post('description', '')) ?>"></textarea>
          </div>
 
@@ -59,12 +59,12 @@
 
          <div class="form-group">
             <label for="year">Year</label>
-            <input type="number" id="year" name="year" placeholder="Year">
+            <input type="number" id="year" name="year" placeholder="Year" min="1900" max="2025">
          </div>
 
          <div class="form-group">
             <label for="stock">Stock</label>
-            <input type="number" id="stock" name="stock" placeholder="Stock" min="1">
+            <input type="number" id="stock" name="stock" placeholder="Stock" min="1" value="1">
          </div>
 
          <!-- Book-specific fields -->

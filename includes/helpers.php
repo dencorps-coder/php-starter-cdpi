@@ -15,8 +15,45 @@ function upload_image($file)
     if (!isset($file) || $file['error'] !== UPLOAD_ERR_OK) {
         return null;
     }
+
+    if ($file['size'] > 2097152) {
+        set_flash('error', 'L\'image doit être inférieure à 2MB');
+        return false;
+    }
+
+    // check if the file is a valid image
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mime_type = finfo_file($finfo, $file['tmp_name']);
+    finfo_close($finfo);
+    $allowed_mimes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!in_array($mime_type, $allowed_mimes)) {
+        set_flash('error', 'L\'image doit être au format JPG, JPEG, PNG ou WEBP');
+        return false;
+    }
+
+    // check if the image is a valid extension
+    $allowed_extensions = ['jpg', 'jpeg', 'png', 'webp'];
+    $image_extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+
+    if (!in_array($image_extension, $allowed_extensions)) {
+        set_flash('error', 'L\'image doit être au format JPG, JPEG, PNG ou WEBP');
+        return false;
+    }
+
+    // check image dimension
+    $dimensions = getimagesize($file['tmp_name']);
+    if ($dimensions === false) {
+        set_flash('error', 'L\'image doit être une image');
+        return false;
+    }
+    list($width, $height) = $dimensions;
+    if ($width < 100 || $height < 100) {
+        set_flash('error', 'L\'image doit être supérieure à 100x100');
+        return false;
+    }
+
     $upload_dir = PUBLIC_PATH . '/assets/images/media';
-    $image_extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+    // $image_extension = pathinfo($file['name'], PATHINFO_EXTENSION);
     $image_name = uniqid('img_', true) . '.' . $image_extension;
     $image_path = $upload_dir . '/' . $image_name;
 
@@ -25,6 +62,8 @@ function upload_image($file)
     }
     return null;
 }
+
+
 /**
  * Affiche une chaîne sécurisée (échappée)
  */

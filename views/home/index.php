@@ -56,7 +56,7 @@
         <?php foreach ($data['medias'] as $media): ?>
             <?php
             $imagePath = $media['image']
-                ? url('assets/images/media/' . $media['image'])
+                ? url($media['image'])
                 : (
                     $media['media_type'] === 'book'
                     ? url('assets/images/media/book.jpg')
