@@ -1,88 +1,94 @@
 <?php
-// Modèle pour les films (aligné sur tables: medias, movies, creators)
 
-function get_movie_by_id($id) {
-    $query = "SELECT 
-                mv.id         AS movie_id,
-                mv.media_id   AS media_id,
-                mv.director   AS director_id,
-                c.name        AS director_name,
-                mv.duration   AS duration,
-                mv.classification AS classification,
-                m.title       AS title,
-                m.media_genre AS media_genre,
-                m.year        AS year,
-                m.stock       AS stock,
-                m.description AS description
-            FROM movies mv
-            JOIN medias m    ON mv.media_id = m.id
-            LEFT JOIN creators c ON mv.director = c.id
-            WHERE mv.id = ?
-            LIMIT 1";
+// Valider la durée d'un film
+
+function is_valid_duration($duration)
+{
+    if ($duration === null) return true;
+
+    // autoriser une string numerique
+    // "ctype" renvoi true si tous les caractères de la chaîne sont des chiffres 0–9
+    if (is_string($duration) && $duration !== '' && ctype_digit($duration)) {
+        $duration = (int) $duration;
+    }
+
+    if (!is_int($duration)) return false;
+    return ($duration >= 2 && $duration <= 999);
+}
+
+// Valide la classication
+
+function is_valid_classification($classification)
+{
+    if ($classification === null) return false;
+
+    $classification = (string) $classification;
+
+    $allowed = ['12', '16', '18'];
+    return in_array($classification, $allowed, true);
+}
+
+// Récupère un film par son id
+function get_movie_by_id($id)
+{
+    $query = "SELECT * FROM movies WHERE id = ? LIMIT 1";
     return db_select_one($query, [$id]);
 }
 
-function get_all_movies($limit = null, $offset = 0) {
-    $query = "SELECT 
-                mv.id         AS movie_id,
-                c.name        AS director_name,
-                mv.duration   AS duration,
-                mv.classification AS classification,
-                m.title       AS title,
-                m.media_genre AS media_genre,
-                m.year        AS year,
-                m.stock       AS stock
-            FROM movies mv
-            JOIN medias m    ON mv.media_id = m.id
-            LEFT JOIN creators c ON mv.director = c.id
-            ORDER BY m.title ASC";
-    if ($limit !== null) {
-        $limit  = (int) $limit;
-        $offset = (int) $offset;
-        $query .= " LIMIT $offset, $limit";
-    }
-    return db_select($query);
+// Récupère un film par son média
+function get_movie_by_media_id($media_id)
+{
+    $query = "SELECT * FROM movies WHERE media_id = ? LIMIT 1";
+    return db_select_one($query, [$media_id]);
 }
 
-function create_movie($media_id, $director_id, $duration = null, $classification) {
-    $query = "INSERT INTO movies (media_id, director, duration, classification) VALUES (?, ?, ?, ?)";
-    if (db_execute($query, [$media_id, $director_id, $duration, $classification])) {
+// Crée un film
+function create_movie($media_id, $director, $classification, $duration = null)
+{
+    if (!is_valid_classification($classification) || !is_valid_duration($duration)) {
+        return false;
+    }
+
+    $query = "INSERT INTO movies (media_id, director, classification, duration) VALUES (?, ?, ?, ?)";
+    if  (db_execute($query, [$media_id, $director, $duration, $duration, (string) $classification])) {
         return db_last_insert_id();
     }
     return false;
 }
 
-function update_movie($id, $director_id, $duration = null, $classification) {
-    $query = "UPDATE movies SET director = ?, duration = ?, classification = ? WHERE id = ?";
-    return db_execute($query, [$director_id, $duration, $classification, $id]);
+// Met à jour un film
+function update_movie($id, $media_id, $director, $classification, $duration = null) 
+{
+if (!is_valid_classification($classification) || !is_valid_duration($duration)){
+    return false;
+    }
+
+    $query = "UPDATE movies SET media_id = ?, director = ?, duration = ?, classification = ? WHERE id = ? ";
+    return db_execute($query, [$media_id, $director, $duration, (string) $classification, $id]);
 }
 
-function delete_movie($id) {
+// Supprime un film
+function delete_movie($id)
+{
     $query = "DELETE FROM movies WHERE id = ?";
     return db_execute($query, [$id]);
 }
 
-function search_movies($term, $limit = null, $offset = 0) {
-    $like = "%$term%";
-    $query = "SELECT 
-                mv.id         AS movie_id,
-                c.name        AS director_name,
-                mv.classification AS classification,
-                m.title       AS title,
-                m.media_genre AS media_genre,
-                m.year        AS year
-            FROM movies mv
-            JOIN medias m    ON mv.media_id = m.id
-            LEFT JOIN creators c ON mv.director = c.id
-            WHERE m.title LIKE ? OR c.name LIKE ?
-            ORDER BY m.title ASC";
-    $params = [$like, $like];
-    if ($limit !== null) {
-        $limit  = (int) $limit;
-        $offset = (int) $offset;
-        $query .= " LIMIT $offset, $limit";
-    }
-    return db_select($query, $params);
+// Liste paginée
+function list_movies($page = 1, $per_page = 20)
+{
+    $page = max(1, (int) $page);
+    $per_page = max(1, min(100,(int) $per_page));
+    $offset = ($page - 1) * $per_page;
+
+    $query = "SELECT * FROM movies ORDER BY id DESC LIMIT ? OFFSET ?";
+    return db_select($query, [$per_page, $offset]);
 }
 
+// Compte total pour la pagination 
+function count_movies() 
+{
+        $row = db_select_one("SELECT COUNT(*) AS c FROM movies", []);
+    return $row ? (int) $row['c'] : 0;
+}
 
