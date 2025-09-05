@@ -27,6 +27,8 @@ foreach (glob(MODEL_PATH . '/*.php') as $model_file) {
     require_once $model_file;
 }
 
+// (upload d'images retiré pour simplifier la stack CSS/UI uniquement)
+
 // Charger tous les contrôleurs
 foreach (glob(CONTROLLER_PATH . '/*.php') as $controller_file) {
     require_once $controller_file;

@@ -145,4 +145,3 @@ function get_games_by_studio($studio_id, $limit = null, $offset = 0)
     // ^ Exécute la requête avec $studio_id passé pour le "?" de WHERE studio = ?.
 }
 ?>
-// ^ Fin du fichier PHP.
