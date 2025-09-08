@@ -22,12 +22,12 @@ function get_user_by_id($id) {
  */
 function create_user($first_name, $last_name, $email, $password) {
     $role = 'user'; // Rôle par défaut
-    $name = 'toto'; // name par defaut parcequ'on sais pas se que vous voulez mettre la 
+    // $name = 'toto'; // name par defaut parcequ'on sais pas se que vous voulez mettre la 
 
     $hashed_password = hash_password($password);
-    $query = "INSERT INTO users (first_name, last_name, email, password, role, name) VALUES (?, ?, ?, ?, ?, ?)";
+    $query = "INSERT INTO users (first_name, last_name, email, password, role) VALUES (?, ?, ?, ?, ?)";
     
-    if (db_execute($query, [$first_name, $last_name, $email, $hashed_password, $role, $name])) {
+    if (db_execute($query, [$first_name, $last_name, $email, $hashed_password, $role])) {
         return db_last_insert_id();
     }
     
@@ -37,9 +37,9 @@ function create_user($first_name, $last_name, $email, $password) {
 /**
  * Met à jour un utilisateur
  */
-function update_user($id, $name, $email) {
-    $query = "UPDATE users SET name = ?, email = ? WHERE id = ?";
-    return db_execute($query, [$name, $email, $id]);
+function update_user($id, $first_name, $last_name) {
+    $query = "UPDATE users SET first_name = ?, last_name = ?, email = ? WHERE id = ?";
+    return db_execute($query, [$first_name, $last_name, $id]);
 }
 
 /**
@@ -63,7 +63,7 @@ function delete_user($id) {
  * Récupère tous les utilisateurs
  */
 function get_all_users($limit = null, $offset = 0) {
-    $query = "SELECT id, name, email FROM users ORDER BY id DESC";
+    $query = "SELECT id, first_name, last_name, email FROM users ORDER BY id DESC";
     
     if ($limit !== null) {
         $query .= " LIMIT $offset, $limit";
