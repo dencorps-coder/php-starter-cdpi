@@ -79,13 +79,13 @@
          <!-- Movie-specific fields -->
          <div class="form-group type-specific type-movie" style="display: none;">
             <label for="length">Length (minutes)</label>
-            <input type="number" id="length" name="length" placeholder="Length in minutes">
+            <input type="number" id="length" name="length" min="1" max="999" placeholder="Length in minutes">
 
             <label for="director">Director</label>
-            <input type="text" id="director" name="director" placeholder="Director name">
+            <input type="text" id="director" name="director" placeholder="Director">
 
             <label for="classification">Classification</label>
-            <select name="classification" id="classification">
+            <select name="classification" id="classification" required>
                <option value="" selected disabled>Select Classification</option>
                <option value="12">12</option>
                <option value="16">16</option>

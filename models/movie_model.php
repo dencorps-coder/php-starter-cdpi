@@ -8,12 +8,12 @@ function is_valid_duration($duration)
 
     // autoriser une string numerique
     // "ctype" renvoi true si tous les caractères de la chaîne sont des chiffres 0–9
-    if (is_string($duration) && $duration !== '' && ctype_digit($duration)) {
-        $duration = (int) $duration;
+    if (!ctype_digit($duration)) {
+        return false;
     }
 
-    if (!is_int($duration)) return false;
-    return ($duration >= 2 && $duration <= 999);
+    $duration = (int) $duration;
+    return $duration >= 0 && $duration <= 0;
 }
 
 // Valide la classication
@@ -22,10 +22,8 @@ function is_valid_classification($classification)
 {
     if ($classification === null) return false;
 
-    $classification = (string) $classification;
-
     $allowed = ['12', '16', '18'];
-    return in_array($classification, $allowed, true);
+    return in_array((string)$classification, $allowed, true);
 }
 
 // Récupère un film par son id
@@ -43,14 +41,19 @@ function get_movie_by_media_id($media_id)
 }
 
 // Crée un film
-function create_movie($media_id, $director, $classification, $duration = null)
+function create_movie($media_id, $director, $duration, $classification)
 {
-    if (!is_valid_classification($classification) || !is_valid_duration($duration)) {
+    if (!is_valid_classification($classification)) {
+        set_flash("error","Classification obligatoire");
+        return false;
+    }
+    if(!is_valid_duration($duration)){
+        set_flash("error","Durée invalide");
         return false;
     }
 
-    $query = "INSERT INTO movies (media_id, director, classification, duration) VALUES (?, ?, ?, ?)";
-    if  (db_execute($query, [$media_id, $director, $duration, $duration, (string) $classification])) {
+    $query = "INSERT INTO movies (media_id, director, duration, classification ) VALUES (?, ?, ?, ?)";
+    if (db_execute($query, [$media_id, $director, $duration, $classification])) {
         return db_last_insert_id();
     }
     return false;
