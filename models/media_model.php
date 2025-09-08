@@ -25,7 +25,12 @@ function update_media($id, $title, $media_type, $media_genre, $year, $stock, $de
    return false;
 }
 
-function get_all_media() {
+function get_all_medias() {
    $query = "SELECT * FROM medias";
    return db_select($query);
+}
+
+// Alias pour compatibilité
+function get_all_media() {
+   return get_all_medias();
 }

@@ -5,7 +5,7 @@
  * Parse l'URL et retourne le contrôleur, l'action et les paramètres
  */
 function parse_request_url() {
-    $url = $_GET['url'] ?? '';
+    $url = $_GET['url'] ?? $_GET['page'] ?? '';
     $url = rtrim($url, '/');
     $url = filter_var($url, FILTER_SANITIZE_URL);
     if (empty($url)) {

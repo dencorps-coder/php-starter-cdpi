@@ -6,7 +6,10 @@
  */
 function escape($string)
 {
-    return htmlspecialchars($string, ENT_QUOTES, 'UTF-8');
+    if ($string === null) {
+        return '';
+    }
+    return htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8');
 }
 
 // image upload
@@ -168,6 +171,14 @@ function has_flash_messages($type = null)
  */
 function clean_input($data)
 {
+    // Vérifier si la donnée est null
+    if ($data === null || $data === '') {
+        return '';
+    }
+    
+    // Convertir en string si nécessaire
+    $data = (string) $data;
+    
     $data = trim($data);
     $data = stripslashes($data);
     $data = htmlspecialchars($data);
@@ -297,7 +308,7 @@ function generate_slug($string)
 
 /**
  * Récupère un paramètre de configuration
- */
+ */     
 function get_setting($key, $default = null) {
     $query = "SELECT value FROM settings WHERE key_name = ?";
     $result = db_select_one($query, [$key]);
@@ -442,4 +453,7 @@ function validate_year($year) {
     
     return $errors;
 }
-
+ 
+/**
+ * Valide un genre
+ */

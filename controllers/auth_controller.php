@@ -57,13 +57,20 @@ function auth_register() {
     ];
     
     if (is_post()) {
-        $name = clean_input(post('name'));
+        $first_name = clean_input(post('first_name'));
+        $last_name = clean_input(post('last_name'));
         $email = clean_input(post('email'));
         $password = post('password');
         $confirm_password = post('confirm_password');
         
+        // Créer le nom complet
+        $name = trim($first_name . ' ' . $last_name);
+        
+        // DEBUG TEMPORAIRE - à supprimer après test
+        // var_dump(['first_name' => $first_name, 'last_name' => $last_name, 'email' => $email, 'password_set' => !empty($password)]);
+        
         // Validation
-        if (empty($name) || empty($email) || empty($password)) {
+        if (empty($first_name) || empty($last_name) || empty($email) || empty($password)) {
             set_flash('error', 'Tous les champs sont obligatoires.');
         } elseif (!validate_email($email)) {
             set_flash('error', 'Adresse email invalide.');
@@ -75,7 +82,7 @@ function auth_register() {
             set_flash('error', 'Cette adresse email est déjà utilisée.');
         } else {
             // Créer l'utilisateur
-            $user_id = create_user($name, $email, $password);
+            $user_id = create_user($first_name, $last_name, $email, $password);
             
             if ($user_id) {
                 set_flash('success', 'Inscription réussie ! Vous pouvez maintenant vous connecter.');
