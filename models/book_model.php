@@ -3,8 +3,39 @@
 // Valide le nombre de pages 
 function is_valid_page_nbr($page_nbr)
 {
-    if ($page_nbr === null) return true;
-    return ($page_nbr >= 1 && $page_nbr <= 9999);
+    if ($page_nbr === null)
+        return true;
+
+    if (!ctype_digit((string) $page_nbr)) {
+        set_flash('error', "Le nombre de pages doit être un entier.");
+        return false;
+    }
+
+    $page_nbr = (int) $page_nbr;
+    if ($page_nbr < 1 || $page_nbr > 9999) {
+        set_flash('error', "Le nombre de pages doit être compris entre 1 et 9999.");
+        return false;
+    }
+
+    return true;
+}
+
+function is_valid_isbn($isbn)
+{
+    if ($isbn === null)
+        return true;
+
+    if (!ctype_digit($isbn)) {
+        set_flash('error', "L’ISBN doit contenir uniquement des chiffres.");
+        return false;
+    }
+
+    if (strlen($isbn) !== 10 && strlen($isbn) !== 13) {
+        set_flash('error', "L’ISBN doit contenir 10 ou 13 chiffres.");
+        return false;
+    }
+
+    return true;
 }
 
 // Récupère un livre par son id
@@ -14,43 +45,57 @@ function get_book_by_id($id)
     return db_select_one($query, [$id]);
 }
 
-// Récupère un livre par son isbn
-function get_book_by_isbn($isbn)
-{
-    $query = "SELECT * FROM books WHERE isbn = ? LIMIT 1";
-    return db_select_one($query, [$isbn]);
-}
-
 // Créer un nouveau livre
-function create_book($media_id, $author, $isbn = null, $page_nbr = null, $image = null)
+function create_book($media_id, $author, $isbn, $page_nbr)
 {
-    if (!is_valid_page_nbr($page_nbr)) {
-        return false;
-    }
+    // normalize values
+    if ($page_nbr === '' || $page_nbr === null)
+        $page_nbr = null;
+    if ($isbn === '' || $isbn === null)
+        $isbn = null;
 
-    $query = "INSERT INTO books (media_id, author, isbn, page_nbr, image) VALUES (?, ?, ?, ?, ?)";
-    if (db_execute($query, [$media_id, $author, $isbn, $page_nbr, $image])) {
+    // validate
+    if (!is_valid_page_nbr($page_nbr))
+        return false;
+    if (!is_valid_isbn($isbn))
+        return false;
+
+    $query = "INSERT INTO books (media_id, author, isbn, page_nbr)
+              VALUES (?, ?, ?, ?)";
+    if (db_execute($query, [$media_id, $author, $isbn, $page_nbr])) {
         return db_last_insert_id();
     }
-
     return false;
 }
 
 // Met a jour un livre
-function update_book($id, $media_id, $author, $isbn = null, $page_nbr = null, $image = null)
+function update_book($author, $isbn, $page_nbr, $id)
 {
-    if (!is_valid_page_nbr($page_nbr)) {
+    // normalize values
+    if ($page_nbr === '' || $page_nbr === null)
+        $page_nbr = null;
+    if ($isbn === '' || $isbn === null)
+        $isbn = null;
+
+    // validate
+    if (!is_valid_page_nbr($page_nbr))
+        return false;
+    if (!is_valid_isbn($isbn))
+        return false;
+
+    $query = "UPDATE books SET author = ?, isbn = ?, page_nbr = ? WHERE id = ?";
+    if (!db_execute($query, [$author, $isbn, $page_nbr, $id])) {
         return false;
     }
-
-
-    $query = "UPDATE books SET media_id = ?, author = ?, isbn = ?, page_nbr = ?, image = ? WHERE id = ?";
-    return db_execute($query, [$media_id, $author, $isbn, $page_nbr, $image, $id]);
+    return true;
 }
 
 // Supprime un livre
 function delete_book($id)
 {
-    $query = "DELETE books WHERE id";
-    return db_execute($query, [$id]);
+    $query = "DELETE FROM books WHERE id = ?";
+    if (!db_execute($query, [$id])) {
+        return false;
+    }
+    return true;
 }
