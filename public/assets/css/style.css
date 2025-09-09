@@ -112,6 +112,25 @@ body {
     background: linear-gradient(90deg, #ff0080 0%, #8c1190 100%);
 }
 
+.nav-menu .btn-logout {
+    background: linear-gradient(90deg, #dc3545 0%, #8b1538 100%);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.15);
+    margin-left: 1rem;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.nav-menu .btn-logout:hover {
+    background: linear-gradient(90deg, #c82333 0%, #7a1329 100%);
+}
+
 /* ===============================
    HERO & PAGE HEADER
    =============================== */
@@ -215,6 +234,52 @@ body {
 
 .btn-margin-right { margin-right: 1rem; }
 
+/* Boutons tailles */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-secondary {
+    background: linear-gradient(90deg, #6c757d 0%, #495057 100%);
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.15);
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+    margin: 0.25rem;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(90deg, #5a6268 0%, #3d4043 100%);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-color);
+    border: 2px solid var(--text-color);
+    border-radius: 25px;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-block;
+    margin: 0.25rem;
+}
+
+.btn-outline:hover {
+    background: var(--text-color);
+    color: var(--background-color);
+}
+
 /* ===============================
    SECTIONS / GRILLES
    =============================== */
@@ -284,6 +349,7 @@ body {
     color: var(--white);
     padding: 0.25rem 0.75rem;
     border-radius: 15px;
+    
     font-size: 0.875rem;
     display: inline-block;
     margin-bottom: 0.5rem;
@@ -838,6 +904,113 @@ body {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* ===============================
+   RENTS (EMPRUNTS)
+   =============================== */
+.rents-alert {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+}
+
+/* table */
+.rents-table-wrapper {
+  overflow-x: auto;
+}
+
+.rents-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.rents-table th,
+.rents-table td {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  vertical-align: middle;
+}
+
+.rents-table th {
+  text-align: left;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* badges */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge-info { background: #244e8f; }
+.badge-success { background: #2a7f50; }
+.badge-danger { background: #a33c3c; }
+.badge-warning { background: #9a6b12; }
+
+/* toolbar / actions */
+.rents-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.rents-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* formulaire */
+.rents-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 520px;
+}
+
+.rents-input,
+.rents-form select {
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 12px;
+  width: 100%;
+  background: #1c3b58;
+  color: #fff;
+  outline: none;
+}
+
+.rents-input:focus,
+.rents-form select:focus {
+  background: #b7bac1;
+  color: #111c2d;
+}
+
+.btn-link {
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.btn-link:hover { text-decoration: underline; }
+
+/* utilitaires */
+.muted {
+  opacity: 0.7;
+}
+
+.rents-pre {
+  overflow: auto;
+  background: rgba(0,0,0,0.2);
+  padding: 1rem;
+  border-radius: 12px;
+}
+
 /* Pagination */
 .pagination {
     display: flex;
@@ -918,6 +1091,128 @@ body {
 .navigation-center {
     text-align: center;
     margin: 2rem 0;
+}
+
+/* ===============================
+   FORMULAIRES
+   =============================== */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.form-help {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-color-secondary);
+    font-size: 0.875rem;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.75rem 1.2rem;
+    border-radius: 25px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.filters-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.filter-select {
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+}
+
+/* ===============================
+   ÉTATS VIDES ET WARNING
+   =============================== */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-color-secondary);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.warning-box {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: 1rem;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+.warning-icon {
+    text-align: center;
+    font-size: 3rem;
+    color: #ffc107;
+    margin-bottom: 1rem;
+}
+
+.media-preview {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.5rem;
+}
+
+.media-preview-image {
+    flex-shrink: 0;
+}
+
+.preview-image {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.warning-consequences {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: rgba(220, 53, 69, 0.1);
+    border-radius: 0.5rem;
+}
+
+/* ===============================
+   STOCK ET DISPONIBILITÉ
+   =============================== */
+.stock-available {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.stock-unavailable {
+    color: #dc3545;
+    font-weight: bold;
 }
 
 /* ===============================

@@ -13,7 +13,7 @@ function is_valid_duration($duration)
     }
 
     $duration = (int) $duration;
-    return $duration >= 0 && $duration <= 0;
+    return $duration >= 1 && $duration <= 999; // Entre 1 minute et 999 minutes
 }
 
 // Valide la classication

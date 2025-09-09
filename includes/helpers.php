@@ -279,6 +279,14 @@ function current_user_id()
 }
 
 /**
+ * Retourne le nom de l'utilisateur connecté
+ */
+function current_user_name()
+{
+    return $_SESSION['user_name'] ?? null;
+}
+
+/**
  * Déconnecte l'utilisateur
  */
 function logout()

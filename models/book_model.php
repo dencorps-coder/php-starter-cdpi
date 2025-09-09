@@ -51,6 +51,6 @@ function update_book($id, $media_id, $author, $isbn = null, $page_nbr = null, $i
 // Supprime un livre
 function delete_book($id)
 {
-    $query = "DELETE books WHERE id";
+    $query = "DELETE FROM books WHERE id = ?";
     return db_execute($query, [$id]);
 }

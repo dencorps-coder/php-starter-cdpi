@@ -29,7 +29,7 @@ function auth_login() {
             if ($user && verify_password($password, $user['password'])) {
                 // Connexion réussie
                 $_SESSION['user_id'] = $user['id'];
-                $_SESSION['user_name'] = $user['name'];
+                $_SESSION['user_name'] = $user['first_name'] . ' ' . $user['last_name'];
                 $_SESSION['user_email'] = $user['email'];
                 
                 set_flash('success', 'Connexion réussie !');

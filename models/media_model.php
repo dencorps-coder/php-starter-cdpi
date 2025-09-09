@@ -34,3 +34,11 @@ function get_all_medias() {
 function get_all_media() {
    return get_all_medias();
 }
+
+/**
+ * Supprime un média
+ */
+function delete_media($id) {
+   $query = "DELETE FROM medias WHERE id = ?";
+   return db_execute($query, [$id]);
+}

@@ -21,13 +21,10 @@ function get_user_by_id($id) {
  * Crée un nouvel utilisateur
  */
 function create_user($first_name, $last_name, $email, $password) {
-    $role = 'user'; // Rôle par défaut
-    // $name = 'toto'; // name par defaut parcequ'on sais pas se que vous voulez mettre la 
-
     $hashed_password = hash_password($password);
-    $query = "INSERT INTO users (first_name, last_name, email, password, role) VALUES (?, ?, ?, ?, ?)";
+    $query = "INSERT INTO users (first_name, last_name, email, password) VALUES (?, ?, ?, ?)";
     
-    if (db_execute($query, [$first_name, $last_name, $email, $hashed_password, $role])) {
+    if (db_execute($query, [$first_name, $last_name, $email, $hashed_password])) {
         return db_last_insert_id();
     }
     
@@ -37,9 +34,9 @@ function create_user($first_name, $last_name, $email, $password) {
 /**
  * Met à jour un utilisateur
  */
-function update_user($id, $first_name, $last_name) {
+function update_user($id, $first_name, $last_name, $email) {
     $query = "UPDATE users SET first_name = ?, last_name = ?, email = ? WHERE id = ?";
-    return db_execute($query, [$first_name, $last_name, $id]);
+    return db_execute($query, [$first_name, $last_name, $email, $id]);
 }
 
 /**

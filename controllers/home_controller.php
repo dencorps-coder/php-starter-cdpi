@@ -108,7 +108,7 @@ function home_check_users() {
             
             // Liste des utilisateurs si il y en a
             if ($data['total_users'] > 0) {
-                $query = "SELECT id, name, email, role FROM users ORDER BY id DESC";
+                $query = "SELECT id, first_name, last_name, email FROM users ORDER BY id DESC";
                 $data['users'] = db_select($query);
             } else {
                 $data['users'] = [];
