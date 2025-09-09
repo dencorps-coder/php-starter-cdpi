@@ -11,7 +11,7 @@ function home_index() {
         'message' => 'MEDIATHEQUE',
         'medias' => $medias
     ];
-    // var_dump($data['medias']);
+    
     load_view_with_layout('home/index', $data);
 }
 

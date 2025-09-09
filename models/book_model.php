@@ -54,3 +54,5 @@ function delete_book($id)
     $query = "DELETE FROM books WHERE id = ?";
     return db_execute($query, [$id]);
 }
+
+

@@ -95,3 +95,5 @@ function count_movies()
     return $row ? (int) $row['c'] : 0;
 }
 
+
+
