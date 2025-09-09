@@ -11,7 +11,7 @@ function validate_creator_name($name)
 
 function get_creator_by_name($name)
 {
-   $name = trim($name);
+   $name = clean_input($name);
    if (!validate_creator_name($name))
       return false;
 
@@ -21,47 +21,51 @@ function get_creator_by_name($name)
 
 function create_creator($name)
 {
-   $name = trim($name);
+   $name = clean_input($name);
    if (!validate_creator_name($name))
       return false;
 
+   $name = trim($name);
+
    $query = "INSERT INTO creators (name) VALUES (?)";
-   if(db_execute($query, [$name])){
+   if (db_execute($query, [$name])) {
       return db_last_insert_id();
    }
 
    return false;
 }
 
-function find_or_create_creator($name){
+function find_or_create_creator($name)
+{
    $creator = get_creator_by_name($name);
    if ($creator) {
-       return $creator['id'];
+      $creator['name'] = trim($creator['name']);
+      return $creator['id'];
    }
    return create_creator($name);
 }
 
 function update_creator($id, $name)
 {
-    $name = trim($name);
-    if (!validate_creator_name($name)) {
-        return false;
-    }
+   $name = trim($name);
+   if (!validate_creator_name($name)) {
+      return false;
+   }
 
-    $query = "UPDATE creators SET name = ? WHERE id = ?";
-    return db_execute($query, [$name, $id]);
+   $query = "UPDATE creators SET name = ? WHERE id = ?";
+   return db_execute($query, [$name, $id]);
 }
 
 // Delete a creator by id
 function delete_creator($id)
 {
-    $query = "DELETE FROM creators WHERE id = ?";
-    return db_execute($query, [$id]);
+   $query = "DELETE FROM creators WHERE id = ?";
+   return db_execute($query, [$id]);
 }
 
 // get creator by id
 function get_creator_by_id($id)
 {
-    $query = "SELECT * FROM creators WHERE id = ?";
-    return db_select_one($query, [$id]);
+   $query = "SELECT * FROM creators WHERE id = ?";
+   return db_select_one($query, [$id]);
 }

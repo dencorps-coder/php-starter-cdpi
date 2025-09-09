@@ -1,19 +1,28 @@
 <?php
 
 
+
+function is_valid_title($title)
+{
+   if ($title === null || strlen(trim($title)) < 1 || strlen(trim($title)) > 200) {
+      set_flash('error', "Le titre doit etre entre 1 et 200 characteres.");
+      return false;
+   }
+   return true;
+}
+
 function admin_create()
 {
-   // if (!is_logged_in()) {
-   //    redirect('auth/login');
-   // }
-
-   // if (current_user_role() !== 'admin') {
-   //    redirect('home');
-   // }
-
    $data = [
-      'title' => 'Create Media',
+      'title_page' => 'Create Media',
+      'title' => post('title') ?? '',
+      'type' => post('type') ?? '',
+      'genre' => post('genre') ?? '',
+      'year' => post('year') ?? '',
+      'stock' => post('stock') ?? 1,
+      'description' => post('description') ?? ''
    ];
+   $errors = [];
 
    if (is_post()) {
       $title = clean_input(post('title'));
@@ -24,23 +33,70 @@ function admin_create()
       $description = clean_input(post('description')) ?? null;
       $image = upload_image($_FILES['image']) ?? null;
 
-      if ($year === false || $year === null || $year === '') {
-         $year = null;
-      } else if ($year < 1900 || $year > 2025) {
-         set_flash('error', 'L\'année doit être entre 1900 et 2025');
+      if (!is_valid_title($title)) {
+         $errors[] = "Le titre n'est pas valide";
+      }
+
+      $year = ($year === false || $year === null || $year === '') ? null : $year;
+      if ($year !== null && ($year < 1900 || $year > 2025)) {
+         $errors[] = 'L\'année doit être entre 1900 et 2025';
+      }
+
+      if (empty($title))
+         $errors[] = 'Le titre est obligatoire';
+      if (empty($media_type))
+         $errors[] = 'Le type est obligatoire';
+      if (empty($media_genre))
+         $errors[] = 'Le genre est obligatoire';
+
+      if (!empty($errors)) {
+         foreach ($errors as $err)
+            set_flash('error', $err);
          return load_view_with_layout('admin/create', $data);
       }
 
-      if (empty($title) || empty($media_type) || empty($media_genre)) {
-         set_flash('error', 'Veuillez remplir les champs avec un astérisque');
-      } else {
+      $pdo = db_connect();
+      $pdo->beginTransaction();
+
+      try {
          $media_id = create_media($title, $media_type, $media_genre, $year, $stock, $description, $image);
-         if ($media_id) {
-            set_flash('success', 'Media créé avec succès');
-            // redirect('admin/show/' . $media_id);
-         } else {
-            set_flash('error', 'Erreur lors de la création du media');
+         if (!$media_id) {
+            throw new Exception("Erreur lors de la creation du media.");
          }
+         $type_id = 0;
+         switch ($media_type) {
+            case 'Book':
+               $creator_id = find_or_create_creator(clean_input(post('author')));
+               if (!$creator_id)
+                  throw new Exception("Erreur lors de la création ou récupération du créateur.");
+               $type_id = create_book($media_id, $creator_id, clean_input(post('isbn')) ?? null, filter_input(INPUT_POST, 'page_nbr', FILTER_VALIDATE_INT) ?? null);
+               break;
+            case 'Movie':
+               $creator_id = find_or_create_creator(clean_input(post('director')));
+               if (!$creator_id)
+                  throw new Exception("Erreur lors de la création ou récupération du créateur.");
+               $duration = filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null;
+               $classification = clean_input(post('classification'));
+               $type_id = create_movie($media_id, $creator_id, filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null, clean_input(post('classification')));
+               break;
+            case 'Game':
+               $creator_id = find_or_create_creator(clean_input(post('studio')));
+               if (!$creator_id)
+                  throw new Exception("Erreur lors de la création ou récupération du créateur.");
+               $type_id = create_game($media_id, clean_input(post('platform')), $creator_id, clean_input(post('minimum_age')));
+               break;
+         }
+         if (!$type_id)
+            throw new Exception("blabla");
+         $pdo->commit();
+         set_flash('success', "Media crée avec succes.");
+         // redirect('admin/show/' . $media_id);
+         // 
+         // HERE I SHOULD REDIRECT TO THE CREATED MEDIA UNLESS I WOULD RATHER STAY ON CREATION IF I HAVE MULTIPLE CREATIONS FOR EXAMPLE
+         // 
+      } catch (Exception $e) {
+         $pdo->rollBack();
+         set_flash('error', $e->getMessage());
       }
    }
    load_view_with_layout('admin/create', $data);

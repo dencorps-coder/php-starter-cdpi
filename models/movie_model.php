@@ -61,17 +61,23 @@ function create_movie($media_id, $director, $duration, $classification)
     if ($duration === '' || $duration === null) {
         $duration = null;
     }
+
     if (!is_valid_classification($classification)) {
-        return false;
-    }
-    if (!is_valid_duration($duration)) {
+        error_log("Invalid classification: " . var_export($classification, true));
         return false;
     }
 
-    $query = "INSERT INTO movies (media_id, director, duration, classification ) VALUES (?, ?, ?, ?)";
+    if (!is_valid_duration($duration)) {
+        error_log("Invalid duration: " . var_export($duration, true));
+        return false;
+    }
+
+    $query = "INSERT INTO movies (media_id, director, duration, classification) VALUES (?, ?, ?, ?)";
     if (db_execute($query, [$media_id, $director, $duration, $classification])) {
         return db_last_insert_id();
     }
+
+    error_log("DB insert failed for movie with media_id=$media_id");
     return false;
 }
 
