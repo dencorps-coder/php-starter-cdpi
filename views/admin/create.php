@@ -88,7 +88,7 @@
             <input type="text" id="director" name="director" placeholder="Director">
 
             <label for="classification">Classification</label>
-            <select name="classification" id="classification" required>
+            <select name="classification" id="classification">
                <option value="" selected disabled>Select la Classification</option>
                <option value="12">12</option>
                <option value="16">16</option>

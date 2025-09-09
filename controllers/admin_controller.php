@@ -77,7 +77,7 @@ function admin_create()
                   throw new Exception("Erreur lors de la création ou récupération du créateur.");
                $duration = filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null;
                $classification = clean_input(post('classification'));
-               $type_id = create_movie($media_id, $creator_id, filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null, clean_input(post('classification')));
+               $type_id = create_movie($media_id, $creator_id, filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null, $classification);
                break;
             case 'Game':
                $creator_id = find_or_create_creator(clean_input(post('studio')));
