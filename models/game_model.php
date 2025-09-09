@@ -3,8 +3,11 @@
 function is_valid_platform($platform)
 // ^ Déclaration de la fonction de validation pour la colonne ENUM "platform".
 {
+    if ($platform === '')
+        $platform = null;
     if ($platform === null) {
-        return true; // nullable column, allowed
+        set_flash('error', "Platforme obligatoire.");
+        return false;
     }
 
     $allowed = ['PC', 'PlayStation', 'Xbox', 'Nintendo', 'Mobile'];
@@ -28,7 +31,7 @@ function is_valid_min_age($minimum_age)
     $allowed = ['3', '7', '12', '16', '18'];
     // ^ Valeurs textuelles, car l'ENUM côté SQL est défini en chaînes. 
 
-    if(!in_array($minimum_age, $allowed, true)){
+    if (!in_array($minimum_age, $allowed, true)) {
         set_flash('error', 'Age minimum est incorrect.');
         return false;
     }
@@ -52,11 +55,6 @@ function get_game_by_id($id)
 // Créer un nouveau jeu dans la table "games"
 function create_game($media_id, $platform, $studio, $minimum_age)
 {
-    // normalize optional values
-    if ($platform === '' || $platform === null) {
-        $platform = null;
-    }
-
     // validate
     if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
         return false;
@@ -64,7 +62,7 @@ function create_game($media_id, $platform, $studio, $minimum_age)
 
     $query = "INSERT INTO games (media_id, platform, studio, minimum_age)
               VALUES (?, ?, ?, ?)";
-    
+
     if (db_execute($query, [$media_id, $platform, $studio, $minimum_age])) {
         return db_last_insert_id();
     }
@@ -75,11 +73,6 @@ function create_game($media_id, $platform, $studio, $minimum_age)
 // Met un jeu à jour
 function update_game($id, $media_id, $platform, $studio, $minimum_age)
 {
-    // normalize optional values
-    if ($platform === '' || $platform === null) {
-        $platform = null;
-    }
-
     // validate
     if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
         return false;
@@ -90,7 +83,6 @@ function update_game($id, $media_id, $platform, $studio, $minimum_age)
               WHERE id = ?";
 
     if (!db_execute($query, [$media_id, $platform, $studio, $minimum_age, $id])) {
-        set_flash('error', "Erreur lors de la mise à jour du jeu.");
         return false;
     }
 
@@ -98,14 +90,14 @@ function update_game($id, $media_id, $platform, $studio, $minimum_age)
 }
 
 // Supprimer un jeu
-function delete_game($id)
+function delete_game($media_id)
 {
     // ^ Suppression d'une ligne par son id.
     // Requête de suppression par id.
-    $query = "DELETE FROM games WHERE id = ?";
+    $query = "DELETE FROM games WHERE media_id = ?";
     // ^ Prépare une requête DELETE sécurisée.
 
-    return db_execute($query, [$id]);
+    return db_execute($query, [$media_id]);
     // ^ Exécute la suppression paramétrée. Retour booléen attendu.
 }
 
