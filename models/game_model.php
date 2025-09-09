@@ -71,7 +71,7 @@ function create_game($media_id, $platform, $studio, $minimum_age)
 
 
 // Met un jeu à jour
-function update_game($id, $media_id, $platform, $studio, $minimum_age)
+function update_game($media_id, $platform, $studio, $minimum_age)
 {
     // validate
     if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
@@ -79,14 +79,10 @@ function update_game($id, $media_id, $platform, $studio, $minimum_age)
     }
 
     $query = "UPDATE games 
-              SET media_id = ?, platform = ?, studio = ?, minimum_age = ? 
-              WHERE id = ?";
+              SET platform = ?, studio = ?, minimum_age = ? 
+              WHERE media_id = ?";
 
-    if (!db_execute($query, [$media_id, $platform, $studio, $minimum_age, $id])) {
-        return false;
-    }
-
-    return true;
+    return db_execute($query, [$platform, $studio, $minimum_age, $media_id]);
 }
 
 // Supprimer un jeu

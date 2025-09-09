@@ -41,7 +41,7 @@ function is_valid_isbn($isbn)
 // Récupère un livre par son id
 function get_book_by_id($id)
 {
-    $query = "SELECT * FROM books WHERE id = ? LIMIT 1";
+    $query = "SELECT * FROM books WHERE id = ? ";
     return db_select_one($query, [$id]);
 }
 
@@ -69,25 +69,29 @@ function create_book($media_id, $author, $isbn, $page_nbr)
 }
 
 // Met a jour un livre
-function update_book($author, $isbn, $page_nbr, $id)
+function update_book($media_id, $author, $isbn, $page_nbr)
 {
     // normalize values
-    if ($page_nbr === '' || $page_nbr === null)
+    if ($page_nbr === '' || $page_nbr === null) {
         $page_nbr = null;
-    if ($isbn === '' || $isbn === null)
+    }
+    if ($isbn === '' || $isbn === null) {
         $isbn = null;
+    }
 
     // validate
-    if (!is_valid_page_nbr($page_nbr))
-        return false;
-    if (!is_valid_isbn($isbn))
-        return false;
-
-    $query = "UPDATE books SET author = ?, isbn = ?, page_nbr = ? WHERE id = ?";
-    if (!db_execute($query, [$author, $isbn, $page_nbr, $id])) {
+    if (!is_valid_page_nbr($page_nbr)) {
         return false;
     }
-    return true;
+    if (!is_valid_isbn($isbn)) {
+        return false;
+    }
+
+    $query = "UPDATE books 
+              SET author = ?, isbn = ?, page_nbr = ? 
+              WHERE media_id = ?";
+
+    return db_execute($query, [$author, $isbn, $page_nbr, $media_id]);
 }
 
 // Supprime un livre
