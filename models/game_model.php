@@ -3,29 +3,40 @@
 function is_valid_platform($platform)
 // ^ Déclaration de la fonction de validation pour la colonne ENUM "platform".
 {
-    if ($platform === null) return true; //null dans le schema 
-    // ^ Si la valeur est null, on considère que c'est valide (cohérent si la colonne SQL accepte NULL).
+    if ($platform === '')
+        $platform = null;
+    if ($platform === null) {
+        set_flash('error', "Platforme obligatoire.");
+        return false;
+    }
 
     $allowed = ['PC', 'PlayStation', 'Xbox', 'Nintendo', 'Mobile'];
-    // ^ Liste blanche des valeurs autorisées ; doit rester synchronisée avec l'ENUM côté SQL.
+    if (!in_array($platform, $allowed, true)) {
+        set_flash('error', "La plateforme '$platform' n’est pas valide.");
+        return false;
+    }
 
-    return in_array($platform, $allowed, true);
-    // ^ Vérifie que $platform est dans $allowed. Le 3ᵉ argument "true" force la comparaison stricte (type + valeur).
+    return true;
 }
 
-function is_valid_min_age($age)
+function is_valid_min_age($minimum_age)
 // ^ Fonction de validation pour l'ENUM "minimum_age".
 {
-    // Même logique : NULL autorisé si le schema le permet.
-    if ($age === null) return true; //null dans le schema 
-    // ^ Accepte NULL si la colonne l'autorise (consistence avec la DB).
+    if ($minimum_age === null || $minimum_age === "") {
+        set_flash('error', 'Age minimum requis.');
+        return false;
+    }
 
     // Liste blanche des âges autorisés (doit correspondre à l'ENUM SQL).
     $allowed = ['3', '7', '12', '16', '18'];
     // ^ Valeurs textuelles, car l'ENUM côté SQL est défini en chaînes. 
 
-    return in_array($age, $allowed, true);
-    // ^ Validation stricte : évite qu'un entier 3 passe à la place de la chaîne '3' par conversion implicite.
+    if (!in_array($minimum_age, $allowed, true)) {
+        set_flash('error', 'Age minimum est incorrect.');
+        return false;
+    }
+
+    return true;
 }
 
 // Récupère un jeu par son id
@@ -44,59 +55,45 @@ function get_game_by_id($id)
 // Créer un nouveau jeu dans la table "games"
 function create_game($media_id, $platform, $studio, $minimum_age)
 {
-    //  Insert d'une nouvelle ligne dans "games". Paramètres attendus pour chaque colonne.
-    // On refuse si platform/age ne sont pas conformes aux ENUM.
+    // validate
     if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
         return false;
     }
-    // Si une valeur n'est pas valide, on arrête et on renvoie false (aucun accès DB inutile).
 
-    // Requête d'insertion paramétrée.
-    $query = "INSERT INTO games (media_id, platform, studio, minimum_age) VALUES (?, ?, ?, ?)";
-    // ^ Les 4 "?" correspondent aux colonnes de la table dans le même ordre.
+    $query = "INSERT INTO games (media_id, platform, studio, minimum_age)
+              VALUES (?, ?, ?, ?)";
 
-    // db_execute devrait retourner true/false selon le succès de l'exécution.
     if (db_execute($query, [$media_id, $platform, $studio, $minimum_age])) {
-        // ^ Exécute l'INSERT avec les paramètres ; succès attendu => true.
-
-        // On récupère l'ID auto-incrémenté du nouvel enregistrement.
         return db_last_insert_id();
-        // ^ Retourne l'identifiant de la nouvelle ligne insérée (utile pour enchaîner).
     }
-
-    // En cas d'échec d'exécution, on renvoie false (signal d'erreur simple).
     return false;
-    // ^ Échec de l'INSERT ou erreur DB => false.
 }
 
+
 // Met un jeu à jour
-function update_game($id, $media_id, $platform, $studio, $minimum_age)
+function update_game($media_id, $platform, $studio, $minimum_age)
 {
-    // ^ UPDATE d'une ligne existante identifiée par $id.
-    // Même validation préventive.
+    // validate
     if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
         return false;
     }
-    // ^ Toujours refuser les valeurs hors liste avant de toucher la DB.
 
-    // UPDATE paramétré : on identifie la ligne par id.
-    $query = "UPDATE games SET media_id = ?, platform = ?, studio = ?, minimum_age = ? WHERE id = ?";
-    // ^ Placeholders pour chaque colonne à mettre à jour + un dernier pour l'id en WHERE.
+    $query = "UPDATE games 
+              SET platform = ?, studio = ?, minimum_age = ? 
+              WHERE media_id = ?";
 
-    // Retourne le booléen d'exécution (selon l'implémentation de db_execute).
-    return db_execute($query, [$media_id, $platform, $studio, $minimum_age, $id]);
-    // ^ Exécution avec paramètres dans le même ordre que les "?".
+    return db_execute($query, [$platform, $studio, $minimum_age, $media_id]);
 }
 
 // Supprimer un jeu
-function delete_game($id)
+function delete_game($media_id)
 {
     // ^ Suppression d'une ligne par son id.
     // Requête de suppression par id.
-    $query = "DELETE FROM games WHERE id = ?";
+    $query = "DELETE FROM games WHERE media_id = ?";
     // ^ Prépare une requête DELETE sécurisée.
 
-    return db_execute($query, [$id]);
+    return db_execute($query, [$media_id]);
     // ^ Exécute la suppression paramétrée. Retour booléen attendu.
 }
 

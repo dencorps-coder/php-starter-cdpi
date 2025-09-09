@@ -1,6 +1,6 @@
 <div class="page-header">
    <div class="container">
-      <h1><?php e($title); ?></h1>
+      <h1><?php e($title_page); ?></h1>
    </div>
 </div>
 
@@ -11,36 +11,36 @@
          <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
 
          <div class="form-group">
-            <label for="image">Image</label>
+            <label for="image">Image:</label>
             <input type="file" id="image" name="image">
          </div>
 
          <div class="form-group">
-            <label for="title">Title</label>
-            <input type="text" id="title" name="title" required placeholder="Media Title"
+            <label for="title">Titre de Media:</label>
+            <input type="text" id="title" name="title" required placeholder="Titre de Media"
                value="<?php echo escape(post('title', '')) ?>">
          </div>
 
          <div class="form-group">
-            <label for="description">Description</label>
+            <label for="description">Description:</label>
             <textarea id="description" name="description" placeholder="Media Description"
                value="<?php echo escape(post('description', '')) ?>"></textarea>
          </div>
 
          <div class="form-group">
-            <label for="type">Type:</label>
+            <label for="type">Type de Media:</label>
             <select name="type" id="type">
-               <option value="" selected disabled>Select Type</option>
-               <option value="Movie">Movie</option>
-               <option value="Game">Game</option>
-               <option value="Book">Book</option>
+               <option value="" selected disabled>Select le Type</option>
+               <option value="Movie">Film</option>
+               <option value="Game">Jeux</option>
+               <option value="Book">Livre</option>
             </select>
          </div>
 
          <div class="form-group">
             <label for="genre">Genre:</label>
             <select name="genre" id="genre">
-               <option value="" selected disabled>Select Genre</option>
+               <option value="" selected disabled>Select le Genre</option>
                <option value="action">Action</option>
                <option value="fantasy">Fantasy</option>
                <option value="sci-fi">Sci-Fi</option>
@@ -58,12 +58,12 @@
          </div>
 
          <div class="form-group">
-            <label for="year">Year</label>
-            <input type="number" id="year" name="year" placeholder="Year" min="1900" max="2025">
+            <label for="year">Année de sortie:</label>
+            <input type="number" id="year" name="year" placeholder="Année" min="1900" max="2025">
          </div>
 
          <div class="form-group">
-            <label for="stock">Stock</label>
+            <label for="stock">Stock:</label>
             <input type="number" id="stock" name="stock" placeholder="Stock" min="1" value="1">
          </div>
 
@@ -72,13 +72,16 @@
             <label for="isbn">ISBN</label>
             <input type="text" id="isbn" name="isbn" placeholder="ISBN number">
 
-            <label for="pages">Page Number</label>
+            <label for="pages">Nombre de Pages</label>
             <input type="number" id="pages" name="pages" placeholder="Number of pages">
+
+            <label for="author">Auteur</label>
+            <input type="text" name="author" id="author" placeholder="Auteur">
          </div>
 
          <!-- Movie-specific fields -->
          <div class="form-group type-specific type-movie" style="display: none;">
-            <label for="length">Length (minutes)</label>
+            <label for="length">Durée</label>
             <input type="number" id="length" name="length" min="1" max="999" placeholder="Length in minutes">
 
             <label for="director">Director</label>
@@ -86,7 +89,7 @@
 
             <label for="classification">Classification</label>
             <select name="classification" id="classification" required>
-               <option value="" selected disabled>Select Classification</option>
+               <option value="" selected disabled>Select la Classification</option>
                <option value="12">12</option>
                <option value="16">16</option>
                <option value="18">18</option>
@@ -95,15 +98,15 @@
 
          <!-- Game-specific fields -->
          <div class="form-group type-specific type-game" style="display: none;">
-            <label for="platform">Platform</label>
+            <label for="platform">Platforme</label>
             <input type="text" id="platform" name="platform" placeholder="Platform (PC, PS5, Xbox, etc.)">
 
             <label for="studio">Studio</label>
             <input type="text" id="studio" name="studio" placeholder="Game Studio">
 
-            <label for="minimum_age">Minimum Age</label>
+            <label for="minimum_age">Age Minimum</label>
             <select name="minimum_age" id="minimum_age">
-               <option value="" selected disabled>Select Minimum Age</option>
+               <option value="" selected disabled>Select l'age minimum</option>
                <option value="3">3</option>
                <option value="7">7</option>
                <option value="12">12</option>
