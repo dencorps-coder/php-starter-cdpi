@@ -32,6 +32,9 @@ function rents_index() {
 
     // 6. Charger la vue 'rents/index' avec le layout principal et les données
     load_view_with_layout('rents/index', $data);
+    
+    // load_view_with_layout('rents/create', $data);
+    
 }
 
 /**

@@ -131,3 +131,15 @@ function admin_update()
    }
    load_view_with_layout('admin/update', $data);
 }
+
+/**
+ * page de gestion de rent pour les admin !
+ */
+function admin_rent() {
+   //avec le model recuperer les rent en cours
+   $active_rents = get_all_active_rents();
+   var_dump($active_rents);
+   //les envoyer a la vue ! 
+   load_view_with_layout('admin/rents', $active_rents);
+}
+

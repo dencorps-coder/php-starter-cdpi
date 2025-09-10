@@ -99,6 +99,3 @@ function auth_register() {
 /**
  * Déconnexion
  */
-function auth_logout() {
-    logout();
-} 

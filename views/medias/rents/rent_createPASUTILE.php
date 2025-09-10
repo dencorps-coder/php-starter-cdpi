@@ -45,4 +45,3 @@
     </div>
   </div>
 </section>
-load_view_with_layout('rents/create', $data);

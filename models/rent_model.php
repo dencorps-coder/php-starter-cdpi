@@ -7,7 +7,8 @@
  * @param int $user_id
  * @return array
  */
-function get_rents_by_user($user_id) {
+function get_rents_by_user($user_id)
+{
     $query = "SELECT * FROM rents WHERE user_id = ? AND status = 'En cours'";
     return db_select($query, [$user_id]);
 }
@@ -17,7 +18,8 @@ function get_rents_by_user($user_id) {
  * @param int $user_id
  * @return bool
  */
-function user_has_late_rents($user_id) {
+function user_has_late_rents($user_id)
+{
     $query = "SELECT COUNT(*) as late FROM rents WHERE user_id = ? AND status = 'En cours' AND due_date < NOW()";
     $result = db_select_one($query, [$user_id]);
     return $result && $result['late'] > 0;
@@ -29,7 +31,8 @@ function user_has_late_rents($user_id) {
  * @param int $media_id
  * @return bool
  */
-function create_rent($user_id, $media_id) {
+function create_rent($user_id, $media_id)
+{
     // Date d'emprunt = aujourd'hui, date de retour prévue = +14 jours
     $borrow_date = date('Y-m-d');
     $due_date = date('Y-m-d', strtotime('+14 days'));
@@ -42,7 +45,8 @@ function create_rent($user_id, $media_id) {
  * @param int $rent_id
  * @return array|false
  */
-function get_rent_by_id($rent_id) {
+function get_rent_by_id($rent_id)
+{
     $query = "SELECT * FROM rents WHERE id = ?";
     return db_select_one($query, [$rent_id]);
 }
@@ -52,7 +56,8 @@ function get_rent_by_id($rent_id) {
  * @param int $rent_id
  * @return bool
  */
-function return_rent($rent_id) {
+function return_rent($rent_id)
+{
     $return_date = date('Y-m-d');
     $query = "UPDATE rents SET status = 'Retourné', return_date = ? WHERE id = ?";
     return db_execute($query, [$return_date, $rent_id]);
@@ -62,7 +67,8 @@ function return_rent($rent_id) {
  * Récupère tous les emprunts avec les informations des médias et utilisateurs
  * @return array
  */
-function get_all_rents_with_details() {
+function get_all_rents_with_details()
+{
     $query = "SELECT r.*, u.username, m.title as media_title, m.type as media_type 
               FROM rents r 
               JOIN users u ON r.user_id = u.id 
@@ -76,7 +82,8 @@ function get_all_rents_with_details() {
  * @param int $media_id
  * @return bool
  */
-function is_media_borrowed($media_id) {
+function is_media_borrowed($media_id)
+{
     $query = "SELECT COUNT(*) as count FROM rents WHERE media_id = ? AND status = 'En cours'";
     $result = db_select_one($query, [$media_id]);
     return $result && $result['count'] > 0;
@@ -86,11 +93,30 @@ function is_media_borrowed($media_id) {
  * Récupère les emprunts en retard
  * @return array
  */
-function get_late_rents() {
+function get_late_rents()
+{
     $query = "SELECT r.*, u.username, m.title as media_title 
               FROM rents r 
               JOIN users u ON r.user_id = u.id 
               JOIN medias m ON r.media_id = m.id 
               WHERE r.status = 'En cours' AND r.due_date < NOW()";
     return db_select($query);
+}
+
+
+
+
+
+/**
+ * recuperer tous les rents en cours
+ */
+function get_all_active_rents()
+{
+    //je prépare ma requete sql
+    $query = "SELECT id, user_id, media_id, rent_date, return_date, expected_return_date
+              FROM rents 
+              WHERE return_date 
+              IS NULL;";
+    return db_select($query);
+
 }
