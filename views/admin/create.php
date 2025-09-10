@@ -1,6 +1,6 @@
 <div class="page-header">
    <div class="container">
-      <h1><?php e($title_page); ?></h1>
+      <h1><?php e($title); ?></h1>
    </div>
 </div>
 
@@ -31,9 +31,9 @@
             <label for="type">Type de Media:</label>
             <select name="type" id="type">
                <option value="" selected disabled>Select le Type</option>
-               <option value="Movie">Film</option>
-               <option value="Game">Jeux</option>
-               <option value="Book">Livre</option>
+               <option value="movie">Film</option>
+               <option value="game">Jeux</option>
+               <option value="book">Livre</option>
             </select>
          </div>
 

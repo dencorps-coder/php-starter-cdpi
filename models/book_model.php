@@ -1,43 +1,5 @@
 <?php
 
-// Valide le nombre de pages 
-function is_valid_page_nbr($page_nbr)
-{
-    if ($page_nbr === null)
-        return true;
-
-    if (!ctype_digit((string) $page_nbr)) {
-        set_flash('error', "Le nombre de pages doit être un entier.");
-        return false;
-    }
-
-    $page_nbr = (int) $page_nbr;
-    if ($page_nbr < 1 || $page_nbr > 9999) {
-        set_flash('error', "Le nombre de pages doit être compris entre 1 et 9999.");
-        return false;
-    }
-
-    return true;
-}
-
-function is_valid_isbn($isbn)
-{
-    if ($isbn === null)
-        return true;
-
-    if (!ctype_digit($isbn)) {
-        set_flash('error', "L’ISBN doit contenir uniquement des chiffres.");
-        return false;
-    }
-
-    if (strlen($isbn) !== 10 && strlen($isbn) !== 13) {
-        set_flash('error', "L’ISBN doit contenir 10 ou 13 chiffres.");
-        return false;
-    }
-
-    return true;
-}
-
 // Récupère un livre par son id
 function get_book_by_id($id)
 {
@@ -45,20 +7,51 @@ function get_book_by_id($id)
     return db_select_one($query, [$id]);
 }
 
+
+// Valide le nombre de pages 
+function is_valid_page_nbr($page_nbr)
+{
+    if ($page_nbr === null) {
+        return true;
+    }
+
+    if (!ctype_digit((string) $page_nbr)) {
+        return false;
+    }
+
+    $page_nbr = (int) $page_nbr;
+    return $page_nbr >= 1 && $page_nbr <= 9999;
+}
+
+// isbn validation
+function is_valid_isbn($isbn)
+{
+    if ($isbn === null)
+        return true;
+
+    if (!ctype_digit($isbn))
+        return false;
+
+    if (strlen($isbn) !== 10 && strlen($isbn) !== 13)
+        return false;
+
+    return true;
+}
+
+
 // Créer un nouveau livre
 function create_book($media_id, $author, $isbn, $page_nbr)
 {
     // normalize values
-    if ($page_nbr === '' || $page_nbr === null)
-        $page_nbr = null;
-    if ($isbn === '' || $isbn === null)
-        $isbn = null;
+    $page_nbr = ($page_nbr === '' || $page_nbr === null) ? null : $page_nbr;
+    $isbn = ($isbn === '' || $isbn === null) ? null : $isbn;
 
     // validate
-    if (!is_valid_page_nbr($page_nbr))
-        return false;
+    if (!is_valid_page_nbr($page_nbr)) {
+        return ['error' => "Nombre de pages doit etre entre 1 et 9999 ou null."];
+    }
     if (!is_valid_isbn($isbn))
-        return false;
+        return ['error' => "ISBN doit etre uniquement des chiffres, soit 10 soit 13, ou null."];
 
     $query = "INSERT INTO books (media_id, author, isbn, page_nbr)
               VALUES (?, ?, ?, ?)";
@@ -72,19 +65,15 @@ function create_book($media_id, $author, $isbn, $page_nbr)
 function update_book($media_id, $author, $isbn, $page_nbr)
 {
     // normalize values
-    if ($page_nbr === '' || $page_nbr === null) {
-        $page_nbr = null;
-    }
-    if ($isbn === '' || $isbn === null) {
-        $isbn = null;
-    }
+    $page_nbr = ($page_nbr === '' || $page_nbr === null) ? null : $page_nbr;
+    $isbn = ($isbn === '' || $isbn === null) ? null : $isbn;
 
     // validate
     if (!is_valid_page_nbr($page_nbr)) {
-        return false;
+        return ['error' => "Nombre de pages doit être compris entre 1 et 9999 ou null."];
     }
     if (!is_valid_isbn($isbn)) {
-        return false;
+        return ['error' => "ISBN doit être uniquement numérique, 10 ou 13 caractères, ou null."];
     }
 
     $query = "UPDATE books 
