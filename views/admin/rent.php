@@ -1,6 +1,5 @@
 <?php 
 // views/rents/index.php
-
 // Variables attendues: $title, $rents (array), $can_borrow (bool)
 ?>
 <section class="hero-home">

@@ -138,8 +138,9 @@ function admin_update()
 function admin_rent() {
    //avec le model recuperer les rent en cours
    $active_rents = get_all_active_rents();
-   var_dump($active_rents);
+   // var_dump($active_rents);
    //les envoyer a la vue ! 
-   load_view_with_layout('admin/rents', $active_rents);
+   load_view_with_layout('admin/rent', ['rents' => $active_rents]);
+   
 }
 
