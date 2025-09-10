@@ -1,7 +1,11 @@
-<?php 
-// views/rents/index.php
-// Variables attendues: $title, $rents (array), $can_borrow (bool)
+<?php
+// Valeur par défaut si non fournie par le contrôleur
+$can_borrow = $can_borrow ?? true;
+
+// durée d’emprunt “convention” pour calculer l’échéance (change si besoin)
+$BORROW_DAYS = 14;
 ?>
+
 <section class="hero-home">
   <div class="container">
     <div class="hero-content">
@@ -51,25 +55,37 @@
               <tbody>
                 <?php foreach ($rents as $r): ?>
                   <?php
-                    $isLate = ($r['status'] === 'En cours' && !empty($r['due_date']) && strtotime($r['due_date']) < time());
+                    // Statut calculé à partir de la date de retour
+                    $status = isset($r['date_returned']) && $r['date_returned'] !== null ? 'Rendu' : 'En cours';
+
+                    // Date d'emprunt = date_created
+                    $borrow_date = isset($r['date_created']) ? date('Y-m-d', strtotime($r['date_created'])) : '---';
+
+                    // Date limite = date_created + 14 jours (ou autre selon la convention)
+                    $due_date = isset($r['date_created'])
+                        ? date('Y-m-d', strtotime($r['date_created'] . " +{$BORROW_DAYS} days"))
+                        : '---';
+
+                    // Retard ?
+                    $isLate = ($status === 'En cours' && strtotime($due_date) < time());
                   ?>
                   <tr>
                     <td><?= (int)$r['id'] ?></td>
                     <td><?= htmlspecialchars($r['media_id']) ?></td>
-                    <td><?= htmlspecialchars($r['borrow_date']) ?></td>
+                    <td><?= htmlspecialchars($borrow_date) ?></td>
                     <td>
-                      <?= htmlspecialchars($r['due_date']) ?>
+                      <?= htmlspecialchars($due_date) ?>
                       <?php if ($isLate): ?>
                         <span class="badge badge-danger">En retard</span>
                       <?php endif; ?>
                     </td>
                     <td>
-                      <span class="badge <?= $r['status'] === 'En cours' ? 'badge-info' : 'badge-success' ?>">
-                        <?= htmlspecialchars($r['status']) ?>
+                      <span class="badge <?= $status === 'En cours' ? 'badge-info' : 'badge-success' ?>">
+                        <?= htmlspecialchars($status) ?>
                       </span>
                     </td>
                     <td style="text-align:right;">
-                      <?php if ($r['status'] === 'En cours'): ?>
+                      <?php if ($status === 'En cours'): ?>
                         <a class="btn-link"
                            href="<?= BASE_URL ?>?page=rents/return&id=<?= (int)$r['id'] ?>"
                            onclick="return confirm('Confirmer le retour de cet emprunt ?');">
