@@ -1,21 +1,10 @@
 <?php
 
-
-
-function is_valid_title($title)
-{
-   if ($title === null || strlen(trim($title)) < 1 || strlen(trim($title)) > 200) {
-      set_flash('error', "Le titre doit etre entre 1 et 200 characteres.");
-      return false;
-   }
-   return true;
-}
-
 function admin_create()
 {
    $data = [
-      'title_page' => 'Create Media',
-      'title' => post('title') ?? '',
+      'title' => 'Create Media',
+      'media_title' => post('title') ?? '',
       'type' => post('type') ?? '',
       'genre' => post('genre') ?? '',
       'year' => post('year') ?? '',
@@ -32,15 +21,6 @@ function admin_create()
       $stock = filter_input(INPUT_POST, 'stock', FILTER_VALIDATE_INT) ?? 1;
       $description = clean_input(post('description')) ?? null;
       $image = upload_image($_FILES['image']) ?? null;
-
-      if (!is_valid_title($title)) {
-         $errors[] = "Le titre n'est pas valide";
-      }
-
-      $year = ($year === false || $year === null || $year === '') ? null : $year;
-      if ($year !== null && ($year < 1900 || $year > 2025)) {
-         $errors[] = 'L\'année doit être entre 1900 et 2025';
-      }
 
       if (empty($title))
          $errors[] = 'Le titre est obligatoire';
@@ -59,38 +39,109 @@ function admin_create()
       $pdo->beginTransaction();
 
       try {
-         $media_id = create_media($title, $media_type, $media_genre, $year, $stock, $description, $image);
-         if (!$media_id) {
+
+         $result = create_media($title, $media_type, $media_genre, $year, $stock, $description, $image);
+
+         if (is_array($result) && isset($result['error'])) {
+            $errors[] = $result['error'];
+         }
+         if (!$result) {
             throw new Exception("Erreur lors de la creation du media.");
          }
+
          $type_id = 0;
+
          switch ($media_type) {
-            case 'Book':
+
+            case 'book':
+
                $creator_id = find_or_create_creator(clean_input(post('author')));
+
                if (!$creator_id)
                   throw new Exception("Erreur lors de la création ou récupération du créateur.");
-               $type_id = create_book($media_id, $creator_id, clean_input(post('isbn')) ?? null, filter_input(INPUT_POST, 'page_nbr', FILTER_VALIDATE_INT) ?? null);
+
+               $book_result = create_book(
+                  $result,
+                  $creator_id,
+                  clean_input(post('isbn')) ?? null,
+                  filter_input(INPUT_POST, 'page_nbr', FILTER_VALIDATE_INT) ?? null
+               );
+
+               if (is_array($book_result) && isset($book_result['error'])) {
+                  $errors[] = $book_result['error'];
+               } elseif (!$book_result) {
+                  throw new Exception("Erreur lors de la création du livre.");
+               } else {
+                  $type_id = $book_result;
+               }
+
                break;
-            case 'Movie':
+
+            case 'movie':
+
                $creator_id = find_or_create_creator(clean_input(post('director')));
+
                if (!$creator_id)
                   throw new Exception("Erreur lors de la création ou récupération du créateur.");
-               $duration = filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null;
-               $classification = clean_input(post('classification'));
-               $type_id = create_movie($media_id, $creator_id, filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null, $classification);
+
+               $duration = filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT);
+               $duration = ($duration === false || $duration === null || $duration === '') ? null : $duration;
+
+               $movie_result = create_movie(
+                  $result,
+                  $creator_id,
+                  $duration,
+                  clean_input(post('classification'))
+               );
+
+               if (is_array($movie_result) && isset($movie_result['error'])) {
+                  $errors[] = $movie_result['error'];
+               } elseif (!$movie_result) {
+                  throw new Exception("Erreur lors de la creation du livre.");
+               } else {
+                  $type_id = $movie_result;
+               }
+
                break;
-            case 'Game':
+
+            case 'game':
+
                $creator_id = find_or_create_creator(clean_input(post('studio')));
+
                if (!$creator_id)
                   throw new Exception("Erreur lors de la création ou récupération du créateur.");
-               $type_id = create_game($media_id, clean_input(post('platform')), $creator_id, clean_input(post('minimum_age')));
+
+               $game_result = create_game(
+                  $result,
+                  clean_input(post('platform')),
+                  $creator_id,
+                  clean_input(post('minimum_age'))
+               );
+
+               if (is_array($game_result) && isset($game_result['error'])) {
+                  $errors[] = $game_result['error'];
+               } else if (!$game_result) {
+                  throw new Exception('Erreur lors de la creation du jeux.');
+               } else {
+                  $type_id = $game_result;
+               }
+
                break;
          }
+
+         if (!empty($errors)) {
+            foreach ($errors as $err) {
+               set_flash('error', $err);
+            }
+            $pdo->rollBack(); // rollback transaction if validators failed
+            return load_view_with_layout('admin/create', $data);
+         }
+
          if (!$type_id)
-            throw new Exception("blabla");
+            throw new Exception("Erreur lors de la creation du media type.");
          $pdo->commit();
          set_flash('success', "Media crée avec succes.");
-         // redirect('admin/show/' . $media_id);
+         // redirect('admin/show/' . $result);
          // 
          // HERE I SHOULD REDIRECT TO THE CREATED MEDIA UNLESS I WOULD RATHER STAY ON CREATION IF I HAVE MULTIPLE CREATIONS FOR EXAMPLE
          // 

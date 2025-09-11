@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo isset($title_page) ? esc($title_page) . ' - ' . APP_NAME : APP_NAME; ?></title>
+    <title><?php echo isset($title) ? esc($title) . ' - ' . APP_NAME : APP_NAME; ?></title>
     <link rel="stylesheet" href="<?php echo url('assets/css/style.css'); ?>">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -17,10 +16,16 @@
                     <img src="<?php echo url('assets/images/logo.png'); ?>" alt="Logo" class="logo" style="height: 190px; vertical-align:middle; margin-right:16px;">
                 </a>
             </div>
-            <ul class="nav-menu">
-                <ul class="nav-menu">
+            
+            <!-- Bouton hamburger pour mobile -->
+            <button class="hamburger" id="hamburger">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <ul class="nav-menu" id="nav-menu">
                     <li><a href="<?php echo url(); ?>">Accueil</a></li>
-                    <li><a href="<?php echo url('medias'); ?>">Médias</a></li>
                     <li><a href="<?php echo url('home/about'); ?>">À propos</a></li>
                     <li><a href="<?php echo url('home/contact'); ?>">Contact</a></li>
 

@@ -76,7 +76,7 @@ function get_all_rents_with_details()
               FROM rents r 
               JOIN users u ON r.user_id = u.id 
               JOIN medias m ON r.media_id = m.id 
-              ORDER BY r.borrow_date DESC";
+              ORDER BY r.date_created DESC";
     return db_select($query);
 }
 
