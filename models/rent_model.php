@@ -9,7 +9,10 @@
  */
 function get_rents_by_user($user_id)
 {
-    $query = "SELECT * FROM rents WHERE user_id = ?; AND status = 'En cours'";
+    $query = "SELECT * FROM rents WHERE user_id = ? AND return_date = IS NULL";
+
+    var_dump($query);
+    
     return db_select($query, [$user_id]);
 }
 
@@ -59,7 +62,7 @@ function get_rent_by_id($rent_id)
 function return_rent($rent_id)
 {
     $return_date = date('Y-m-d');
-    $query = "UPDATE rents SET status = 'Retourné', return_date = ? WHERE id = ?";
+    $query = "UPDATE rents /**SET status = 'Retourné'*/, return_date = ? WHERE id = ?";
     return db_execute($query, [$return_date, $rent_id]);
 }
 
@@ -84,7 +87,7 @@ function get_all_rents_with_details()
  */
 function is_media_borrowed($media_id)
 {
-    $query = "SELECT COUNT(*) as count FROM rents WHERE media_id = ? AND status = 'En cours'";
+    $query = "SELECT COUNT(*) as count FROM rents WHERE media_id = ?"; /**AND status = 'En cours'";*/
     $result = db_select_one($query, [$media_id]);
     return $result && $result['count'] > 0;
 }
@@ -99,7 +102,7 @@ function get_late_rents()
               FROM rents r 
               JOIN users u ON r.user_id = u.id 
               JOIN medias m ON r.media_id = m.id 
-              WHERE r.status = 'En cours' AND r.due_date < NOW()";
+            --   WHERE r.status = 'En cours' AND r.due_date < NOW()";
     return db_select($query);
 }
 
@@ -120,4 +123,3 @@ function get_all_active_rents()
     return db_select($query);
 
 }
-// modif rent
