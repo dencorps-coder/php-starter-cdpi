@@ -9,7 +9,7 @@
  */
 function get_rents_by_user($user_id)
 {
-    $query = "SELECT * FROM rents WHERE user_id = ? AND status = 'En cours'";
+    $query = "SELECT * FROM rents WHERE user_id = ?; AND status = 'En cours'";
     return db_select($query, [$user_id]);
 }
 
@@ -120,3 +120,4 @@ function get_all_active_rents()
     return db_select($query);
 
 }
+// modif rent
