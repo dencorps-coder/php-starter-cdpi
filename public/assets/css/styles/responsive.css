@@ -171,6 +171,8 @@
         min-width: 200px;
         width: 100%;
         max-width: 300px;
+        max-width: 90vw;   /* empêche de dépasser la largeur de l’écran */
+        box-sizing: border-box;      
     }
     
     .media-grid {
@@ -297,7 +299,7 @@
    =============================== */
 @media (max-width: 320px) {
     .container {
-        padding: 0 0.5rem;
+        padding: 0 1rem;
     }
     
     .btn {
