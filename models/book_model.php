@@ -7,6 +7,11 @@ function get_book_by_id($id)
     return db_select_one($query, [$id]);
 }
 
+function get_book_by_media_id($media_id){
+    $query = "SELECT * FROM books WHERE media_id = ?";
+    return db_select_one($query, [$media_id]);
+}
+
 
 // Valide le nombre de pages 
 function is_valid_page_nbr($page_nbr)

@@ -13,6 +13,12 @@ function get_game_by_id($id)
     // ^ Exécute la requête paramétrée en liant $id. Renvoie l'enregistrement ou rien selon l'implémentation.
 }
 
+function get_game_by_media_id($media_id)
+{
+    $query = "SELECT * FROM games WHERE media_id = ?";
+    return db_select_one($query, $media_id);
+}
+
 // platform validation
 function is_valid_platform($platform)
 {

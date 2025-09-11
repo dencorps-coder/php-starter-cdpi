@@ -13,7 +13,7 @@
         <nav class="navbar">
             <div class="nav-brand">
                 <a href="<?php echo url(); ?>">
-                    <img src="<?php echo url('assets/images/logo.png'); ?>" alt="Logo" class="logo" style="height: 190px; vertical-align:middle; margin-right:16px;">
+                    <img src="<?php echo url('assets/uploads/logo.png'); ?>" alt="Logo" class="logo" style="height: 190px; vertical-align:middle; margin-right:16px;">
                 </a>
             </div>
             
@@ -50,7 +50,7 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-brand">
-                <img src="<?php echo url('assets/images/logo.png'); ?>" alt="Logo" class="logo" style="height:48px; vertical-align:middle; margin-right:8px;">
+                <img src="<?php echo url('assets/uploads/logo.png'); ?>" alt="Logo" class="logo" style="height:48px; vertical-align:middle; margin-right:8px;">
                 <span class="brand-title"><?php echo APP_NAME; ?></span>
             </div>
 

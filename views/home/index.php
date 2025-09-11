@@ -55,10 +55,10 @@
                 ? url($media['image'])
                 : (
                     $media['media_type'] === 'book'
-                    ? url('assets/images/media/book.jpg')
+                    ? url('assets/uploads/covers/book.jpg')
                     : ($media['media_type'] === 'movie'
-                        ? url('assets/images/media/movie.jpg')
-                        : url('assets/images/media/game.jpg'))
+                        ? url('assets/uploads/covers/movie.jpg')
+                        : url('assets/uploads/covers/game.jpg'))
                 );
             ?>
             <div class="media-card">
