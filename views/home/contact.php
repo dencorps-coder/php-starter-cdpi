@@ -44,7 +44,7 @@
                 <div class="info-box">
                     <h4>Informations de contact</h4>
                     <p>📧 contact@example.com</p>
-                    <p>📞 +33 1 23 45 67 89</p>
+                    <p>📞  "+33 06 02 75 41 82"</p>
                     <p>📍 123 Rue Example, 75000 Paris</p>
                 </div>
                 
