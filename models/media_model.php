@@ -30,7 +30,6 @@ function get_all_medias() {
    return db_select($query);
 }
 
-// Alias pour compatibilité
 function get_all_media() {
    return get_all_medias();
 }

@@ -1,0 +1,368 @@
+/* ===============================
+   RESPONSIVE DESIGN
+   =============================== */
+
+/* ===============================
+   TABLETTES (768px - 1024px)
+   =============================== */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .media-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .profile-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+    
+    .contact-form {
+        padding: 2rem !important;
+    }
+    
+    .info-box {
+        padding: 1.5rem !important;
+    }
+    
+    .media-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
+    }
+    
+    .media-image-large {
+        height: 300px;
+    }
+    
+    .media-info {
+        padding: 1.5rem;
+    }
+    
+    .media-title-large {
+        font-size: 1.5rem;
+    }
+    
+    .media-actions-large {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .media-actions-large .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .media-technical-info {
+        padding: 1.5rem;
+        margin: 1.5rem auto;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    
+    .btn-logout,
+    .btn-mediatheque {
+        padding: 0.6rem 1.2rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* ===============================
+   MOBILE LARGE (481px - 768px)
+   =============================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .navbar {
+        padding: 1rem;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        background: var(--primary-gradient);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: left 0.3s ease;
+        z-index: 1000;
+    }
+    
+    .nav-menu.nav-menu-active {
+        left: 0;
+    }
+    
+    .nav-menu li {
+        margin: 1rem 0;
+    }
+    
+    .nav-menu a {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+        display: block;
+        text-align: center;
+    }
+    
+    .hero {
+        padding: 3rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .hero-home .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .search-form {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .search-input {
+        min-width: 280px;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .filters-form {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .filters-form .filter-select {
+        min-width: 200px;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .media-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+        padding: 0 0.5rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .filters {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .filter-group {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .admin-actions,
+    .rents-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .admin-table {
+        overflow-x: auto;
+    }
+    
+    .admin-table table {
+        min-width: 600px;
+    }
+    
+    .rent-card .rent-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-content {
+        padding: 2rem;
+    }
+}
+
+/* ===============================
+   MOBILE SMALL (320px - 480px)
+   =============================== */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.5rem;
+    }
+    
+    .hero {
+        padding: 2rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+    }
+    
+    .media-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .media-card .media-content {
+        padding: 1rem;
+    }
+    
+    .media-card .media-title {
+        font-size: 1.1rem;
+    }
+    
+    .btn {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+    
+    .auth-container {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .rent-create-form {
+        padding: 1.5rem;
+    }
+    
+    .rent-info-box {
+        padding: 1.5rem;
+    }
+    
+    .info-item {
+        padding: 1rem;
+    }
+    
+    .about-content {
+        padding: 1.5rem;
+    }
+    
+    .contact-info,
+    .contact-form {
+        padding: 1.5rem;
+    }
+}
+
+/* ===============================
+   RÈGLES POUR TRÈS PETIT MOBILE (écrans < 320px)
+   =============================== */
+@media (max-width: 320px) {
+    .container {
+        padding: 0 0.5rem;
+    }
+    
+    .btn {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+    }
+    
+    .media-card .media-content {
+        padding: 0.75rem;
+    }
+    
+    .media-card .media-title {
+        font-size: 1rem;
+    }
+    
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero p {
+        font-size: 0.8rem;
+    }
+}
+
+/* ===============================
+   ORIENTATION LANDSCAPE
+   =============================== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 2rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+}
+
+/* ===============================
+   PRINT STYLES
+   =============================== */
+@media print {
+    .header,
+    .footer,
+    .btn,
+    .form-actions {
+        display: none;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .container {
+        max-width: none;
+        padding: 0;
+    }
+    
+    .media-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

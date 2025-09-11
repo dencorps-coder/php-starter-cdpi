@@ -21,7 +21,7 @@
                            placeholder="Recherche par titre" 
                            class="search-input">
                     <button type="submit" class="btn btn-pink">
-                        <i class="fas fa-search"></i> Rechercher
+                        Rechercher
                     </button>
                 </div>
                 
@@ -74,7 +74,7 @@
                     </select>
 
                     <button type="submit" class="btn btn-pink">
-                        <i class="fas fa-filter"></i> Filtrer
+                        Filtrer
                     </button>
                 </div>
             </form>
@@ -154,7 +154,7 @@
         <?php else: ?>
             <div class="empty-state">
                 <div class="empty-state-icon">
-                    <i class="fas fa-search"></i>
+                    🔍
                 </div>
                 <h3>Aucun résultat trouvé</h3>
                 <p>Essayez avec d'autres mots-clés ou modifiez vos filtres.</p>

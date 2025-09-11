@@ -35,11 +35,11 @@
                 <div class="media-meta">
                     <span class="media-type media-type-<?php e($media['media_type']); ?>">
                         <?php if ($media['media_type'] == 'book'): ?>
-                            <i class="fas fa-book"></i> Livre
+                            📚 Livre
                         <?php elseif ($media['media_type'] == 'movie'): ?>
-                            <i class="fas fa-film"></i> Film
+                            🎬 Film
                         <?php else: ?>
-                            <i class="fas fa-gamepad"></i> Jeu
+                            🎮 Jeu
                         <?php endif; ?>
                     </span>
                     
@@ -77,16 +77,16 @@
                 <div class="media-actions-large">
                     <?php if ($media['stock'] > 0 && is_logged_in()): ?>
                         <a href="<?php echo url('rents/create/' . $media['id']); ?>" class="btn btn-pink">
-                            <i class="fas fa-calendar-plus"></i> Emprunter
+                            📅 Emprunter
                         </a>
                     <?php endif; ?>
                     
                     <?php if (is_logged_in()): ?>
                         <a href="<?php echo url('medias/edit/' . $media['id']); ?>" class="btn btn-secondary">
-                            <i class="fas fa-edit"></i> Modifier
+                            ✏️ Modifier
                         </a>
                         <a href="<?php echo url('medias/delete/' . $media['id']); ?>" class="btn btn-danger">
-                            <i class="fas fa-trash"></i> Supprimer
+                            🗑️ Supprimer
                         </a>
                     <?php endif; ?>
                 </div>
@@ -121,11 +121,13 @@
                     <label>Stock :</label>
                     <span><?php e($media['stock']); ?></span>
                 </div>
-                <div class="info-item">
-                    <label>Ajouté le :</label>
-                    <span><?php echo date('d/m/Y à H:i', strtotime($media['created_at'])); ?></span>
-                </div>
-                <?php if ($media['updated_at'] && $media['updated_at'] != $media['created_at']): ?>
+                <?php if (isset($media['created_at']) && $media['created_at']): ?>
+                    <div class="info-item">
+                        <label>Ajouté le :</label>
+                        <span><?php echo date('d/m/Y à H:i', strtotime($media['created_at'])); ?></span>
+                    </div>
+                <?php endif; ?>
+                <?php if (isset($media['updated_at']) && $media['updated_at'] && $media['updated_at'] != $media['created_at']): ?>
                     <div class="info-item">
                         <label>Modifié le :</label>
                         <span><?php echo date('d/m/Y à H:i', strtotime($media['updated_at'])); ?></span>
@@ -136,8 +138,8 @@
 
         <!-- Navigation -->
         <div class="media-navigation">
-            <a href="<?php echo url('medias'); ?>" class="btn btn-outline">
-                <i class="fas fa-arrow-left"></i> Retour à la liste
+            <a href="<?php echo url(); ?>" class="btn btn-outline">
+                ← Retour à la liste
             </a>
         </div>
     </div>
