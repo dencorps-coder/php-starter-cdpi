@@ -27,16 +27,16 @@ function is_valid_year($year)
 {
    if ($year === null)
       return true; // optional field in db
-   return ($year >= 1900 && $year <= 2025);
+   if (!ctype_digit((string) $year)) {
+      return false; // reject non-numeric strings
+   }
+   return ((int) $year >= 1900 && $year <= 2025);
 }
 
 function is_valid_stock($stock)
 {
-   if ($stock === null) {
-      return true; // will set default later
-   }
-   // Check if integer and at least 1
-   return (filter_var($stock, FILTER_VALIDATE_INT) !== false && $stock >= 1);
+   // Must be digits only and >= 1
+   return ctype_digit((string) $stock) && (int) $stock >= 1;
 }
 
 function is_valid_description($description)
@@ -60,8 +60,8 @@ function is_valid_image($image)
 // Models Crud
 function create_media($title, $media_type, $media_genre, $year, $stock, $description, $image)
 {
-   $yearInput = $year ?? null;
-   $stockInput = $stock ?? 1;
+   $yearInput = $year === null ? null : (int) $year;
+   $stockInput = $stock !== null ? (int) $stock : 1;
    if (!is_valid_title($title)) {
       return ['error' => "Titre invalide."];
    }

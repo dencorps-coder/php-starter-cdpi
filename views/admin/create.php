@@ -27,6 +27,7 @@
                value="<?php echo escape(post('description', '')) ?>"></textarea>
          </div>
 
+         <!-- Type select -->
          <div class="form-group">
             <label for="type">Type de Media:</label>
             <select name="type" id="type">
@@ -37,6 +38,7 @@
             </select>
          </div>
 
+         <!-- Genre select -->
          <div class="form-group">
             <label for="genre">Genre:</label>
             <select name="genre" id="genre">
@@ -57,11 +59,13 @@
             </select>
          </div>
 
+         <!-- Year input -->
          <div class="form-group">
             <label for="year">Année de sortie:</label>
             <input type="number" id="year" name="year" placeholder="Année" min="1900" max="2025">
          </div>
 
+         <!-- Stock input -->
          <div class="form-group">
             <label for="stock">Stock:</label>
             <input type="number" id="stock" name="stock" placeholder="Stock" min="1" value="1">
@@ -81,8 +85,8 @@
 
          <!-- Movie-specific fields -->
          <div class="form-group type-specific type-movie" style="display: none;">
-            <label for="length">Durée</label>
-            <input type="number" id="length" name="length" min="1" max="999" placeholder="Length in minutes">
+            <label for="duration">Durée</label>
+            <input type="number" id="duration" name="duration" min="1" max="999" placeholder="Duration in minutes">
 
             <label for="director">Director</label>
             <input type="text" id="director" name="director" placeholder="Director">

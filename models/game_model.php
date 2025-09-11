@@ -62,8 +62,12 @@ function create_game($media_id, $platform, $studio, $minimum_age)
 function update_game($media_id, $platform, $studio, $minimum_age)
 {
     // validate
-    if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
-        return false;
+    if (!is_valid_platform($platform)) {
+        return ['error' => "La plateforme doit être parmi: PC, PlayStation, Xbox, Nintendo, Mobile."];
+    }
+
+    if (!is_valid_min_age($minimum_age)) {
+        return ['error' => "L'âge minimum doit être parmi: 3, 7, 12, 16, 18."];
     }
 
     $query = "UPDATE games 
@@ -76,8 +80,7 @@ function update_game($media_id, $platform, $studio, $minimum_age)
 // Supprimer un jeu
 function delete_game($media_id)
 {
-    // ^ Suppression d'une ligne par son id.
-    // Requête de suppression par id.
+    // Requête de suppression par media_id.
     $query = "DELETE FROM games WHERE media_id = ?";
     // ^ Prépare une requête DELETE sécurisée.
 

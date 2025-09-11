@@ -39,14 +39,18 @@ function admin_create()
       $pdo->beginTransaction();
 
       try {
+
          $result = create_media($title, $media_type, $media_genre, $year, $stock, $description, $image);
+
          if (is_array($result) && isset($result['error'])) {
             $errors[] = $result['error'];
          }
          if (!$result) {
             throw new Exception("Erreur lors de la creation du media.");
          }
+
          $type_id = 0;
+
          switch ($media_type) {
 
             case 'book':
@@ -80,9 +84,23 @@ function admin_create()
                if (!$creator_id)
                   throw new Exception("Erreur lors de la création ou récupération du créateur.");
 
-               $duration = filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null;
-               $classification = clean_input(post('classification'));
-               $type_id = create_movie($result, $creator_id, filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT) ?? null, $classification);
+               $duration = filter_input(INPUT_POST, 'duration', FILTER_VALIDATE_INT);
+               $duration = ($duration === false || $duration === null || $duration === '') ? null : $duration;
+
+               $movie_result = create_movie(
+                  $result,
+                  $creator_id,
+                  $duration,
+                  clean_input(post('classification'))
+               );
+
+               if (is_array($movie_result) && isset($movie_result['error'])) {
+                  $errors[] = $movie_result['error'];
+               } elseif (!$movie_result) {
+                  throw new Exception("Erreur lors de la creation du livre.");
+               } else {
+                  $type_id = $movie_result;
+               }
 
                break;
 
@@ -110,6 +128,15 @@ function admin_create()
 
                break;
          }
+
+         if (!empty($errors)) {
+            foreach ($errors as $err) {
+               set_flash('error', $err);
+            }
+            $pdo->rollBack(); // rollback transaction if validators failed
+            return load_view_with_layout('admin/create', $data);
+         }
+
          if (!$type_id)
             throw new Exception("Erreur lors de la creation du media type.");
          $pdo->commit();
