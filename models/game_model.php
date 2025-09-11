@@ -1,44 +1,5 @@
 <?php
 
-function is_valid_platform($platform)
-// ^ Déclaration de la fonction de validation pour la colonne ENUM "platform".
-{
-    if ($platform === '')
-        $platform = null;
-    if ($platform === null) {
-        set_flash('error', "Platforme obligatoire.");
-        return false;
-    }
-
-    $allowed = ['PC', 'PlayStation', 'Xbox', 'Nintendo', 'Mobile'];
-    if (!in_array($platform, $allowed, true)) {
-        set_flash('error', "La plateforme '$platform' n’est pas valide.");
-        return false;
-    }
-
-    return true;
-}
-
-function is_valid_min_age($minimum_age)
-// ^ Fonction de validation pour l'ENUM "minimum_age".
-{
-    if ($minimum_age === null || $minimum_age === "") {
-        set_flash('error', 'Age minimum requis.');
-        return false;
-    }
-
-    // Liste blanche des âges autorisés (doit correspondre à l'ENUM SQL).
-    $allowed = ['3', '7', '12', '16', '18'];
-    // ^ Valeurs textuelles, car l'ENUM côté SQL est défini en chaînes. 
-
-    if (!in_array($minimum_age, $allowed, true)) {
-        set_flash('error', 'Age minimum est incorrect.');
-        return false;
-    }
-
-    return true;
-}
-
 // Récupère un jeu par son id
 function get_game_by_id($id)
 // ^ Fonction de lecture d'une ligne "games" par son identifiant.
@@ -52,12 +13,45 @@ function get_game_by_id($id)
     // ^ Exécute la requête paramétrée en liant $id. Renvoie l'enregistrement ou rien selon l'implémentation.
 }
 
+function get_game_by_media_id($media_id)
+{
+    $query = "SELECT * FROM games WHERE media_id = ?";
+    return db_select_one($query, $media_id);
+}
+
+// platform validation
+function is_valid_platform($platform)
+{
+    if ($platform === '' || $platform === null) {
+        return false;
+    }
+
+    $allowed = ['PC', 'PlayStation', 'Xbox', 'Nintendo', 'Mobile'];
+    return in_array($platform, $allowed, true);
+}
+
+// min age validation
+function is_valid_min_age($minimum_age)
+{
+    if ($minimum_age === null || $minimum_age === '') {
+        return false;
+    }
+
+    // Must match ENUM values in DB
+    $allowed = ['3', '7', '12', '16', '18'];
+    return in_array($minimum_age, $allowed, true);
+}
+
+
 // Créer un nouveau jeu dans la table "games"
 function create_game($media_id, $platform, $studio, $minimum_age)
 {
     // validate
-    if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
-        return false;
+    if (!is_valid_platform($platform)) {
+        return ['error' => "La plateforme doit être parmi: PC, PlayStation, Xbox, Nintendo, Mobile."];
+    }
+    if (!is_valid_min_age($minimum_age)) {
+        return ['error' => "L'âge minimum doit être parmi: 3, 7, 12, 16, 18."];
     }
 
     $query = "INSERT INTO games (media_id, platform, studio, minimum_age)
@@ -74,8 +68,12 @@ function create_game($media_id, $platform, $studio, $minimum_age)
 function update_game($media_id, $platform, $studio, $minimum_age)
 {
     // validate
-    if (!is_valid_platform($platform) || !is_valid_min_age($minimum_age)) {
-        return false;
+    if (!is_valid_platform($platform)) {
+        return ['error' => "La plateforme doit être parmi: PC, PlayStation, Xbox, Nintendo, Mobile."];
+    }
+
+    if (!is_valid_min_age($minimum_age)) {
+        return ['error' => "L'âge minimum doit être parmi: 3, 7, 12, 16, 18."];
     }
 
     $query = "UPDATE games 
@@ -88,8 +86,7 @@ function update_game($media_id, $platform, $studio, $minimum_age)
 // Supprimer un jeu
 function delete_game($media_id)
 {
-    // ^ Suppression d'une ligne par son id.
-    // Requête de suppression par id.
+    // Requête de suppression par media_id.
     $query = "DELETE FROM games WHERE media_id = ?";
     // ^ Prépare une requête DELETE sécurisée.
 
