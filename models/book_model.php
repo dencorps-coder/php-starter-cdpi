@@ -93,4 +93,3 @@ function delete_book($id)
     return true;
 }
 
-

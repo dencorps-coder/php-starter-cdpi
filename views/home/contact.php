@@ -35,7 +35,6 @@
                     </div>
                     
                     <button type="submit" class="btn-pink">
-                        <i class="fas fa-paper-plane"></i>
                         Envoyer le message
                     </button>
                 </form>
@@ -44,9 +43,9 @@
             <div class="sidebar">
                 <div class="info-box">
                     <h4>Informations de contact</h4>
-                    <p><i class="fas fa-envelope"></i> contact@example.com</p>
-                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Rue Example, 75000 Paris</p>
+                    <p>📧 contact@example.com</p>
+                    <p>📞 +33 1 23 45 67 89</p>
+                    <p>📍 123 Rue Example, 75000 Paris</p>
                 </div>
                 
                 <div class="info-box">

@@ -12,6 +12,20 @@ function escape($string)
     return htmlspecialchars((string) $string, ENT_QUOTES, 'UTF-8');
 }
 
+/**
+ * Vérifie si l'utilisateur est connecté
+ */
+function is_logged_in() {
+    return isset($_SESSION['user_id']) && !empty($_SESSION['user_id']);
+}
+
+/**
+ * Récupère l'ID de l'utilisateur connecté
+ */
+function current_user_id() {
+    return $_SESSION['user_id'] ?? null;
+}
+
 // image upload
 function upload_image($file)
 {
@@ -262,21 +276,6 @@ function get($key, $default = null)
     return $_GET[$key] ?? $default;
 }
 
-/**
- * Vérifie si un utilisateur est connecté
- */
-function is_logged_in()
-{
-    return isset($_SESSION['user_id']);
-}
-
-/**
- * Retourne l'ID de l'utilisateur connecté
- */
-function current_user_id()
-{
-    return $_SESSION['user_id'] ?? null;
-}
 
 /**
  * Retourne le nom de l'utilisateur connecté

@@ -275,3 +275,67 @@ function ajax(url, options = {}) {
       throw error;
     });
 }
+
+/* ===============================
+   MENU HAMBURGER MOBILE
+   =============================== */
+
+// Attendre que le DOM soit chargé avant d'exécuter le code
+document.addEventListener('DOMContentLoaded', function() {
+    // Récupérer les éléments HTML nécessaires
+    const hamburger = document.getElementById('hamburger'); // Bouton hamburger
+    const navMenu = document.getElementById('nav-menu'); // Menu de navigation
+    
+    // Vérifier si les éléments existent (pour éviter les erreurs)
+    if (hamburger && navMenu) {
+        // Ajouter un événement "clic" sur le bouton hamburger
+        hamburger.addEventListener('click', function() {
+            // Basculer (toggle) la classe 'nav-menu-active' sur le menu
+            // Si elle existe, la supprimer ; si elle n'existe pas, l'ajouter
+            navMenu.classList.toggle('nav-menu-active');
+            
+            // Basculer la classe 'hamburger-active' sur le bouton
+            // Pour transformer les 3 lignes en X
+            hamburger.classList.toggle('hamburger-active');
+        });
+        
+        // Fermer le menu automatiquement quand on clique sur un lien
+        const navLinks = document.querySelectorAll('.nav-menu a'); // Tous les liens du menu
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // Supprimer les classes actives pour fermer le menu
+                navMenu.classList.remove('nav-menu-active');
+                hamburger.classList.remove('hamburger-active');
+            });
+        });
+    }
+});
+
+/* ===============================
+   SÉLECTION DE MÉDIA POUR EMPRUNT
+   =============================== */
+
+// Script pour faciliter la sélection de média dans la page de création d'emprunt
+document.addEventListener('DOMContentLoaded', function() {
+    const selectButtons = document.querySelectorAll('.select-media');
+    const mediaSelect = document.getElementById('media_id');
+    
+    // Vérifier si les éléments existent (page de création d'emprunt)
+    if (selectButtons.length > 0 && mediaSelect) {
+        selectButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const mediaId = this.getAttribute('data-media-id');
+                mediaSelect.value = mediaId;
+                
+                // Scroll vers le formulaire
+                mediaSelect.scrollIntoView({ behavior: 'smooth' });
+                
+                //  ajouter un effet visuel
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    }
+});
