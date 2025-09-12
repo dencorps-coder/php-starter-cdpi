@@ -384,5 +384,4 @@ function admin_delete($id)
       redirect('home'); // or wherever you want non-admins to go
       return;
    }
-
-
+}
