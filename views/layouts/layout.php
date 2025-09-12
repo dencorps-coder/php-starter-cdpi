@@ -28,13 +28,13 @@
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="<?php echo url(); ?>">Accueil</a></li>
                 <li><a href="<?php echo url('home/about'); ?>">À propos</a></li>
-                <li><a href="<?php echo url('home/contact'); ?>">Contact</a></li>
 
                 <?php if (is_logged_in()): ?>
                     <!-- Liens visibles uniquement si l'utilisateur est connecté -->
                     <li><a href="<?php echo url('rents/index'); ?>">Mes emprunts</a></li>
                     <?php if (is_user_admin()): ?>
                         <li><a href="<?php echo url('admin/rent'); ?>">Gestion des emprunts</a></li>
+                        <li><a href="<?php echo url('admin/dashboard') ?>">Dashboard</a></li>
                     <?php endif ?>
                     <li><a href="<?php echo url('auth/logout'); ?>" class="btn-logout">Déconnexion</a></li>
                 <?php else: ?>
