@@ -15,15 +15,22 @@ function escape($string)
 /**
  * Vérifie si l'utilisateur est connecté
  */
-function is_logged_in() {
+function is_logged_in()
+{
     return isset($_SESSION['user_id']) && !empty($_SESSION['user_id']);
 }
 
 /**
  * Récupère l'ID de l'utilisateur connecté
  */
-function current_user_id() {
+function current_user_id()
+{
     return $_SESSION['user_id'] ?? null;
+}
+
+function is_user_admin()
+{
+    return isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin';
 }
 
 // image upload
@@ -189,10 +196,10 @@ function clean_input($data)
     if ($data === null || $data === '') {
         return '';
     }
-    
+
     // Convertir en string si nécessaire
     $data = (string) $data;
-    
+
     $data = trim($data);
     $data = stripslashes($data);
     $data = htmlspecialchars($data);
@@ -315,8 +322,9 @@ function generate_slug($string)
 
 /**
  * Récupère un paramètre de configuration
- */     
-function get_setting($key, $default = null) {
+ */
+function get_setting($key, $default = null)
+{
     $query = "SELECT value FROM settings WHERE key_name = ?";
     $result = db_select_one($query, [$key]);
     return $result ? $result['value'] : $default;
@@ -325,7 +333,8 @@ function get_setting($key, $default = null) {
 /**
  * Définit un paramètre de configuration
  */
-function set_setting($key, $value) {
+function set_setting($key, $value)
+{
     $query = "INSERT INTO settings (key_name, value) VALUES (?, ?) 
               ON DUPLICATE KEY UPDATE value = VALUES(value)";
     return db_execute($query, [$key, $value]);
@@ -334,21 +343,23 @@ function set_setting($key, $value) {
 /**
  * Vérifie si l'utilisateur est administrateur
  */
-function is_admin() {
+function is_admin()
+{
     if (!is_logged_in()) {
         return false;
     }
-    
+
     $query = "SELECT role FROM users WHERE id = ?";
     $user = db_select_one($query, [current_user_id()]);
-    
+
     return $user && $user['role'] === 'admin';
 }
 
 /**
  * Redirige vers la page de connexion si l'utilisateur n'est pas connecté
  */
-function require_login() {
+function require_login()
+{
     if (!is_logged_in()) {
         redirect('auth/login');
     }
@@ -357,7 +368,8 @@ function require_login() {
 /**
  * Redirige vers la page d'accueil si l'utilisateur n'est pas admin
  */
-function require_admin() {
+function require_admin()
+{
     require_login();
     if (!is_admin()) {
         set_flash('error', 'Accès refusé. Vous devez être administrateur.');
@@ -368,99 +380,104 @@ function require_admin() {
 /**
  * Valide un mot de passe selon les critères
  */
-function validate_password($password) {
+function validate_password($password)
+{
     $errors = [];
-    
+
     if (strlen($password) < 8) {
         $errors[] = 'Le mot de passe doit contenir au moins 8 caractères';
     }
-    
+
     if (!preg_match('/[a-z]/', $password)) {
         $errors[] = 'Le mot de passe doit contenir au moins une lettre minuscule';
     }
-    
+
     if (!preg_match('/[A-Z]/', $password)) {
         $errors[] = 'Le mot de passe doit contenir au moins une lettre majuscule';
     }
-    
+
     if (!preg_match('/[0-9]/', $password)) {
         $errors[] = 'Le mot de passe doit contenir au moins un chiffre';
     }
-    
+
     return $errors;
 }
 
 /**
  * Valide un nom (prénom ou nom de famille)
  */
-function validate_name($name) {
+function validate_name($name)
+{
     $errors = [];
-    
+
     if (strlen($name) < 2) {
         $errors[] = 'Le nom doit contenir au moins 2 caractères';
     }
-    
+
     if (strlen($name) > 50) {
         $errors[] = 'Le nom ne peut pas dépasser 50 caractères';
     }
-    
+
     if (!preg_match('/^[a-zA-ZÀ-ÿ\s\-]+$/', $name)) {
         $errors[] = 'Le nom ne peut contenir que des lettres, espaces et tirets';
     }
-    
+
     return $errors;
 }
 
 /**
  * Valide un titre de média
  */
-function validate_media_title($title) {
+function validate_media_title($title)
+{
     $errors = [];
-    
+
     if (strlen($title) < 1) {
         $errors[] = 'Le titre est obligatoire';
     }
-    
+
     if (strlen($title) > 200) {
         $errors[] = 'Le titre ne peut pas dépasser 200 caractères';
     }
-    
+
     return $errors;
 }
 
 /**
  * Valide un stock
  */
-function validate_stock($stock) {
+function validate_stock($stock)
+{
     $errors = [];
-    
+
     if (!is_numeric($stock) || $stock < 1) {
         $errors[] = 'Le stock doit être un nombre entier positif';
     }
-    
+
     if ($stock > 999) {
         $errors[] = 'Le stock ne peut pas dépasser 999';
     }
-    
+
     return $errors;
 }
 
 /**
  * Valide une année
  */
-function validate_year($year) {
+function validate_year($year)
+{
     $errors = [];
     $current_year = date('Y');
-    
+
     if (!is_numeric($year)) {
         $errors[] = 'L\'année doit être un nombre';
     } elseif ($year < 1900 || $year > $current_year) {
         $errors[] = "L'année doit être comprise entre 1900 et $current_year";
     }
-    
+
     return $errors;
 }
- 
+
 /**
  * Valide un genre
  */

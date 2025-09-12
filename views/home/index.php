@@ -70,7 +70,7 @@
                     <h2><?php e($media['title']); ?></h2>
                     <p class="media-stock">Stock: <?php e($media['stock']); ?></p>
                     <div class="media-actions">
-                        <a href="<?php echo url('medias/show/' . $media['id']); ?>" class="btn btn-pink btn-sm">
+                        <a href="<?php echo url('home/media/' . $media['id']); ?>" class="btn btn-pink btn-sm">
                             Voir
                         </a>
                     </div>
