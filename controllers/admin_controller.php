@@ -384,4 +384,14 @@ function admin_delete($id)
       redirect('home'); // or wherever you want non-admins to go
       return;
    }
+
+   $media_to_delete = delete_media($id);
+
+   if (!$media_to_delete){
+      set_flash('error', "Erreur lors de supprimation du media.");
+   } else {
+      set_flash('error', "Media supprime avec succes.");
+      redirect('home');
+      return;
+   }
 }

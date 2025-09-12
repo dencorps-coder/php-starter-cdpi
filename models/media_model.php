@@ -134,10 +134,19 @@ function update_media($id, $title, $media_type, $media_genre, $year, $stock, $de
    return false;
 }
 
-function get_all_medias()
+// get all medias
+function get_paginated_medias($limit = 20, $offset = 0)
 {
-   $query = "SELECT * FROM medias";
-   return db_select($query);
+   $query = "SELECT * FROM medias LIMIT ? OFFSET ?";
+   return db_select($query, [$limit, $offset]);
+}
+
+// get total count for medias
+function get_medias_count()
+{
+   $query = "SELECT COUNT(*) as total FROM medias";
+   $result = db_select($query);
+   return $result[0]['total'] ?? 0;
 }
 
 // Alias pour compatibilité

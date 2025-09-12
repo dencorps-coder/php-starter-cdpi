@@ -22,11 +22,11 @@
             </div>
             <div class="form-group">
                 <label for="password">Définir un mot de passe</label>
-                <input type="password" id="password" name="password" required placeholder="Définir un mot de passe" class="register-input">
+                <input type="password" id="password" name="password" required placeholder="Définir un mot de passe" class="register-input" minlength="8">
             </div>
             <div class="form-group">
                 <label for="confirm_password">Confirmez le mot de passe</label>
-                <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirmez le mot de passe" class="register-input">
+                <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirmez le mot de passe" class="register-input" minlength="8">
             </div>
             <button type="submit" class="btn-pink btn-full register-btn">
                 Register

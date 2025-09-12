@@ -160,10 +160,10 @@ function validateForm(form) {
     'input[name="confirm_password"]'
   );
 
-  if (passwordField && passwordField.value.length < 6) {
+  if (passwordField && passwordField.value.length < 8) {
     showFieldError(
       passwordField,
-      "Le mot de passe doit contenir au moins 6 caractères"
+      "Le mot de passe doit contenir au moins 8 caractères, 1 majuscule, 1 minuscule et 1 chiffre."
     );
     isValid = false;
   }
