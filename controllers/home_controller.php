@@ -205,10 +205,9 @@ function home_fix_users_table() {
  * Affiche les détails d'un média
  * @param int $id ID du média
  */
-function medias_show($id) {
+function home_media($id) {
     // Récupérer le média par son ID
     $media = get_media_by_id($id);
-    
     if (!$media) {
         // Si le média n'existe pas, afficher une erreur 404
         load_404();
@@ -222,14 +221,7 @@ function medias_show($id) {
     ];
     
     // Charger la vue avec le layout
-    load_view_with_layout('medias/show', $data);
+    load_view_with_layout('home/media', $data);
 }
 
-/**
- * Affiche la liste de tous les médias (si nécessaire)
- */
-function medias_index() {
-    // Rediriger vers la page d'accueil qui affiche déjà les médias
-    redirect('');
-}
 ?>

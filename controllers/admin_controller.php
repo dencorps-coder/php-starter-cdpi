@@ -2,6 +2,11 @@
 
 function admin_create()
 {
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home'); // or wherever you want non-admins to go
+      return;
+   }
    $data = [
       'title' => 'Create Media',
       'media_title' => post('title') ?? '',
@@ -155,6 +160,11 @@ function admin_create()
 
 function admin_update($id)
 {
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home'); // or wherever you want non-admins to go
+      return;
+   }
    $errors = [];
    $media_to_update = get_media_by_id($id);
 
@@ -162,7 +172,7 @@ function admin_update($id)
       'title' => 'Update Media',
       'media_title' => $media_to_update['title'],
       'type' => $media_to_update['media_type'],
-      'genre' => $media_to_update['genre'],
+      'genre' => $media_to_update['media_genre'],
       'year' => $media_to_update['year'],
       'stock' => $media_to_update['stock'],
       'description' => $media_to_update['description'],
@@ -303,7 +313,7 @@ function admin_update($id)
 
                $movie_result = update_movie(
                   $id,
-                  (int)$creator_id,
+                  (int) $creator_id,
                   $duration,
                   clean_input(post('classification'))
                );
@@ -358,5 +368,11 @@ function admin_update($id)
 
 function admin_delete($id)
 {
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home'); // or wherever you want non-admins to go
+      return;
+   }
+
 
 }
