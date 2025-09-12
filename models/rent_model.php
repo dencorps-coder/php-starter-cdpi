@@ -110,10 +110,19 @@ function get_late_rents()
 function get_all_active_rents()
 {
     //je prépare ma requete sql
-    $query = "SELECT id, user_id, media_id, rent_date, return_date, expected_return_date
+    $query = "SELECT id, user_id, media_id, date_created
               FROM rents 
-              WHERE return_date 
+              WHERE date_returned
               IS NULL";
     return db_select($query);
 
 }
+
+// function is_user_admin() 
+// {
+//     $query = "SELECT first_name, last_name, role
+//     FROM users
+//     WHERE email = 'admin'";
+//     return db_select($query);
+
+// }

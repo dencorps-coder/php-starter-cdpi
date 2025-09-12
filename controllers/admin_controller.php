@@ -372,7 +372,6 @@ function admin_update($id)
 function admin_rent() {
    //avec le model recuperer les rent en cours
    $active_rents = get_all_active_rents();
-   // var_dump($active_rents);
    //les envoyer a la vue ! 
    load_view_with_layout('admin/rent', ['rents' => $active_rents]);
    
@@ -384,4 +383,18 @@ function admin_delete($id)
       redirect('home'); // or wherever you want non-admins to go
       return;
    }
+}
+//  afficher tout les emprunts en retard
+function admin_late() {
+   if (is_logged_in() || is_user_admin()) {
+      set_flash('success', 'Accès autorisé.');
+      redirect('');
+   }
+   else (is_logged_in() || !is_user_admin());
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home');
+      return;
+   
+   
+   
 }
