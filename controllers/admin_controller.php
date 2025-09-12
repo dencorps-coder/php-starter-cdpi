@@ -385,16 +385,17 @@ function admin_delete($id)
    }
 }
 //  afficher tout les emprunts en retard
+// admin autorisé
 function admin_late() {
-   if (is_logged_in() || is_user_admin()) {
-      set_flash('success', 'Accès autorisé.');
-      redirect('');
-   }
-   else (is_logged_in() || !is_user_admin());
-      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+   if (is_logged_in() && is_user_admin()) {
+      var_dump('accepté comme admin');
+      //on va pouvoir faire notre logique d'affiche
+   }else{
+      //si ils sont pas admin on les redirige
       redirect('home');
-      return;
-   
-   
+   }
+
+   // user pas autorisé
+ 
    
 }
