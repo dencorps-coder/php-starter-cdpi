@@ -81,7 +81,7 @@
                         </a>
                     <?php endif; ?>
                     
-                    <?php if (is_logged_in()): ?>
+                    <?php if (is_logged_in() && (is_user_admin())): ?>
                         <a href="<?php echo url('admin/update/' . $media['id']); ?>" class="btn btn-secondary">
                             ✏️ Modifier
                         </a>

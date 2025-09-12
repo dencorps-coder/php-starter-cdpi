@@ -384,20 +384,11 @@ function validate_password($password)
 {
     $errors = [];
 
-    if (strlen($password) < 8) {
-        $errors[] = 'Le mot de passe doit contenir au moins 8 caractères';
-    }
-
-    if (!preg_match('/[a-z]/', $password)) {
-        $errors[] = 'Le mot de passe doit contenir au moins une lettre minuscule';
-    }
-
-    if (!preg_match('/[A-Z]/', $password)) {
-        $errors[] = 'Le mot de passe doit contenir au moins une lettre majuscule';
-    }
-
-    if (!preg_match('/[0-9]/', $password)) {
-        $errors[] = 'Le mot de passe doit contenir au moins un chiffre';
+    if (strlen($password) < 8 || 
+        !preg_match('/[a-z]/', $password) || 
+        !preg_match('/[A-Z]/', $password) || 
+        !preg_match('/[0-9]/', $password)) {
+        $errors[] = 'Le mot de passe doit contenir au moins 8 caractères, dont une lettre majuscule, une lettre minuscule et un chiffre';
     }
 
     return $errors;

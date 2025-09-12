@@ -84,8 +84,9 @@ function auth_register()
         } else {
             $password_errors = validate_password($password);
             if (!empty($password_errors)) {
-                foreach ($password_errors as $err) {
-                    set_flash('error', $err);
+                foreach ($password_errors as $error) {
+                    set_flash('error', $error);
+                    load_view_with_layout('auth/register', $data);
                 }
             } else {
                 // Créer l'utilisateur

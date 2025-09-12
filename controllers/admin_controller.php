@@ -4,7 +4,7 @@ function admin_create()
 {
    if (!is_logged_in() || !is_user_admin()) {
       set_flash('error', 'Accès refusé. Vous devez être administrateur.');
-      redirect('home'); // or wherever you want non-admins to go
+      redirect('home');
       return;
    }
    $data = [
@@ -369,12 +369,13 @@ function admin_update($id)
 /**
  * page de gestion de rent pour les admin !
  */
-function admin_rent() {
+function admin_rent()
+{
    //avec le model recuperer les rent en cours
    $active_rents = get_all_active_rents();
    //les envoyer a la vue ! 
    load_view_with_layout('admin/rent', ['rents' => $active_rents]);
-   
+
 }
 function admin_delete($id)
 {
@@ -383,7 +384,17 @@ function admin_delete($id)
       redirect('home'); // or wherever you want non-admins to go
       return;
    }
+   $media_to_delete = delete_media($id);
+
+   if (!$media_to_delete) {
+      set_flash('error', "Erreur lors de supprimation du media.");
+   } else {
+      set_flash('error', "Media supprime avec succes.");
+      redirect('home');
+      return;
+   }
 }
+
 //  afficher tout les emprunts en retard
 // admin autorisé
 function admin_late() {
@@ -394,8 +405,24 @@ function admin_late() {
       //si ils sont pas admin on les redirige
       redirect('home');
    }
-
    // user pas autorisé
- 
+}
+
+function admin_dashboard()
+{
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home');
+      return;
+   }
+
+   $users = get_all_users_dashboard();
+
+   $data = [
+      'title' => "Admin Dashboard",
+      'users' => $users
+   ];
    
+   load_view_with_layout('admin/dashboard', $data);
+
 }
