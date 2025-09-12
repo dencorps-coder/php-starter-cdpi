@@ -19,7 +19,7 @@ function rents_index() {
 
     // 3. Récupérer les emprunts de cet utilisateur
     $rents = get_rents_by_user($user_id); // À créer dans models/rent_model.php
-
+    
     // 4. Vérifier si l'utilisateur peut encore emprunter (max 3)
     $can_borrow = count($rents) < 3;
 

@@ -10,7 +10,6 @@
 function get_rents_by_user($user_id)
 {
     $query = "SELECT * FROM rents WHERE user_id = ? AND return_date IS NULL";
-    var_dump($query);
     return db_select($query, [$user_id]);
 }
 
@@ -41,16 +40,16 @@ function create_rent($user_id, $media_id)
     return db_execute($query, [$user_id, $media_id, $borrow_date, $due_date]);
 }
 
-/**
- * Récupère un emprunt par son id
- * @param int $rent_id
- * @return array|false
- */
-function get_rent_by_id($rent_id)
-{
-    $query = "SELECT * FROM rents WHERE id = ?";
-    return db_select_one($query, [$rent_id]);
-}
+// /**
+//  * Récupère un emprunt par son id
+//  * @param int $rent_id
+//  * @return array|false
+//  */
+// function get_rent_by_id($rent_id)
+// {
+//     $query = "SELECT * FROM rents WHERE id = ?";
+//     return db_select_one($query, [$rent_id]);
+// }
 
 /**
  * Marque un emprunt comme retourné

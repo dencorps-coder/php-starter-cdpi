@@ -119,7 +119,7 @@ CREATE TABLE rents (
 INSERT INTO medias (title, media_type, media_genre, year, stock, description) VALUES 
 ('Le Seigneur des Anneaux', 'book', 'fantasy', 1954, 3, 'Un classique de la fantasy par J.R.R. Tolkien'),
 ('Matrix', 'movie', 'sci-fi', 1999, 2, 'Film de science-fiction révolutionnaire'),
-('Zelda: Breath of the Wild', 'game', 'adventure', 2017, 1, 'Jeu d\'aventure emblématique de Nintendo'),
+('Zelda: Breath of the Wild', 'game', 'adventure', 2017, 1, 'Jeu d''aventure emblématique de Nintendo'),
 ('1984', 'book', 'dystopian', 1949, 2, 'Roman dystopique de George Orwell'),
 ('Inception', 'movie', 'thriller', 2010, 1, 'Thriller psychologique de Christopher Nolan');
 
