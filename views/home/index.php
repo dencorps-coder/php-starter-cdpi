@@ -70,8 +70,20 @@
                         class="media-image">
                 </div>
                 <div class="media-content">
+                    <!-- Type (Livre / Film / Jeu) -->
+                    <span class="media-type media-type-<?php e($media['media_type']); ?>">
+                        <?php if ($media['media_type'] == 'book'): ?>
+                            📖 Livre
+                        <?php elseif ($media['media_type'] == 'movie'): ?>
+                            🎬 Film
+                        <?php else: ?>
+                            🎮 Jeu
+                        <?php endif; ?>
+                    </span>
+
                     <h2><?php e($media['title']); ?></h2>
                     <p class="media-stock">Stock: <?php e($media['stock']); ?></p>
+
                     <div class="media-actions">
                         <a href="<?php echo url('home/media/' . $media['id']); ?>" class="btn btn-pink btn-sm">
                             Voir
@@ -81,6 +93,7 @@
             </div>
         <?php endforeach; ?>
     </section>
+
     <!-- pagination -->
     <?php if ($data['total_pages'] > 1): ?>
         <div class="pagination">
