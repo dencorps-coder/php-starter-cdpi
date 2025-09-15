@@ -1,7 +1,7 @@
 <div class="page-header">
     <div class="container">
         <div class="breadcrumb">
-            <a href="<?php echo url('medias'); ?>">Médias</a> 
+            <a href="<?php echo url('medias'); ?>">Médias</a>
             <span class="separator">/</span>
             <span><?php e($media['title']); ?></span>
         </div>
@@ -25,9 +25,7 @@
                             : url('assets/images/media/game.jpg'))
                     );
                 ?>
-                <img src="<?php echo $imagePath; ?>" 
-                     alt="<?php e($media['title']); ?>" 
-                     class="media-image">
+                <img src="<?php echo $imagePath; ?>" alt="<?php e($media['title']); ?>" class="media-image">
             </div>
 
             <!-- Informations du média -->
@@ -42,11 +40,11 @@
                             🎮 Jeu
                         <?php endif; ?>
                     </span>
-                    
+
                     <?php if ($media['media_genre']): ?>
                         <span class="media-genre-tag"><?php e($media['media_genre']); ?></span>
                     <?php endif; ?>
-                    
+
                     <?php if ($media['year']): ?>
                         <span class="media-year-tag"><?php e($media['year']); ?></span>
                     <?php endif; ?>
@@ -64,11 +62,12 @@
                 <div class="media-availability">
                     <h3>Disponibilité</h3>
                     <div class="stock-info">
-                        <span class="stock-number stock-<?php echo $media['stock'] > 0 ? 'available' : 'unavailable'; ?>">
+                        <span
+                            class="stock-number stock-<?php echo $media['stock'] > 0 ? 'available' : 'unavailable'; ?>">
                             <?php e($media['stock']); ?>
                         </span>
                         <span class="stock-text">
-                            exemplaire<?php echo $media['stock'] > 1 ? 's' : ''; ?> 
+                            exemplaire<?php echo $media['stock'] > 1 ? 's' : ''; ?>
                             <?php echo $media['stock'] > 0 ? 'disponible' . ($media['stock'] > 1 ? 's' : '') : 'non disponible'; ?>
                         </span>
                     </div>
@@ -76,11 +75,15 @@
 
                 <div class="media-actions-large">
                     <?php if ($media['stock'] > 0 && is_logged_in()): ?>
-                        <a href="<?php echo url('rents/create/' . $media['id']); ?>" class="btn btn-pink">
-                            📅 Emprunter
-                        </a>
+                        <form action="<?php echo url('rents/create'); ?>" method="POST" style="display:inline;">
+                            <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
+                            <input type="hidden" name="media_id" value="<?php echo $media['id']; ?>">
+                            <button type="submit" class="btn btn-pink"
+                                onclick="return confirm('Êtes-vous sûr de vouloir retourner ce média ?')">📅
+                                Emprunter</button>
+                        </form>
                     <?php endif; ?>
-                    
+
                     <?php if (is_logged_in() && (is_user_admin())): ?>
                         <a href="<?php echo url('admin/update/' . $media['id']); ?>" class="btn btn-secondary">
                             ✏️ Modifier

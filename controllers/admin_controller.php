@@ -438,3 +438,86 @@ function admin_dashboard()
    load_view_with_layout('admin/dashboard', $data);
 
 }
+
+function admin_rents()
+{
+   if (!is_logged_in() || !is_user_admin()) {
+      $_SESSION['error'] = "Accès interdit";
+      redirect('');
+      return;
+   }
+
+   // 2️⃣ Get all rents with details
+   $all_rents = get_all_rents_with_details();
+
+   // 3️⃣ Prepare arrays
+   $late_rents = [];
+   $current_rents = [];
+   $returned_rents = [];
+
+   $now = time();
+
+   foreach ($all_rents as $rent) {
+      $date_created = strtotime($rent['date_created']);
+      $date_limit = strtotime('+14 days', $date_created);
+
+      if (is_null($rent['date_returned'])) {
+         if ($now > $date_limit) {
+            $late_rents[] = $rent;
+         } else {
+            $current_rents[] = $rent;
+         }
+      } else {
+         $returned_rents[] = $rent;
+      }
+   }
+
+   // 4️⃣ Load admin view with the three arrays
+   load_view_with_layout('admin/rents', [
+      'late_rents' => $late_rents,
+      'current_rents' => $current_rents,
+      'returned_rents' => $returned_rents
+   ]);
+}
+
+function admin_force_return($rent_id = null)
+{
+   // 1️⃣ Vérifier que l'utilisateur est admin
+   if (!is_logged_in() || !is_user_admin()) {
+      $_SESSION['error'] = "Accès refusé. Vous devez être administrateur.";
+      redirect('');
+      return;
+   }
+
+   // 2️⃣ Vérifier que l'ID de l'emprunt est fourni
+   if (!$rent_id) {
+      $_SESSION['error'] = "ID d'emprunt manquant.";
+      redirect('admin/rents');
+      return;
+   }
+
+   // 3️⃣ Vérifier que l'emprunt existe
+   $rent = get_rent_by_id($rent_id);
+   if (!$rent) {
+      $_SESSION['error'] = "Emprunt introuvable (ID: $rent_id).";
+      redirect('admin/rents');
+      return;
+   }
+
+   // 4️⃣ Vérifier si l'emprunt n'est pas déjà retourné
+   if (!is_null($rent['date_returned'])) {
+      $_SESSION['error'] = "Cet emprunt a déjà été retourné.";
+      redirect('admin/rents');
+      return;
+   }
+
+   // 5️⃣ Forcer le retour
+   if (return_rent($rent_id)) {
+      $_SESSION['success'] = "Emprunt retourné avec succès !";
+   } else {
+      $_SESSION['error'] = "Erreur lors du retour de l'emprunt.";
+   }
+
+   // 6️⃣ Rediriger vers la liste des emprunts admin
+   redirect('admin/rents');
+}

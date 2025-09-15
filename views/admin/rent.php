@@ -1,1 +1,0 @@
-<!-- view pour tout les emprunts en cours -->
