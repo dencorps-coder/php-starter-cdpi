@@ -106,7 +106,7 @@
     <?php if ($data['total_pages'] > 1): ?>
         <div class="pagination">
             <?php if ($data['current_page'] > 1): ?>
-                <a href="?page=<?php echo $data['current_page'] - 1; ?>" class="btn btn-pink">Précédent</a>
+                <a href="home/index/?page=<?php echo $data['current_page'] - 1; ?>" class="btn btn-pink">Précédent</a>
             <?php endif; ?>
 
             <?php for ($i = 1; $i <= $data['total_pages']; $i++): ?>
@@ -118,7 +118,7 @@
             <?php endfor; ?>
 
             <?php if ($data['current_page'] < $data['total_pages']): ?>
-                <a href="?page=<?php echo $data['current_page'] + 1; ?>" class="btn btn-pink">Suivant</a>
+                <a href="home/index/?page=<?php echo $data['current_page'] + 1; ?>" class="btn btn-pink">Suivant</a>
             <?php endif; ?>
         </div>
     <?php endif; ?>

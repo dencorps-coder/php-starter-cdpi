@@ -57,64 +57,64 @@ if (defined('TESTING')) {
 /**
  * Fonction pour créer les tables de test
  */
-function setup_test_database() {
-    try {
-        $pdo = new PDO(
-            "mysql:host=" . DB_HOST . ";charset=" . DB_CHARSET,
-            DB_USER,
-            DB_PASS
-        );
+// function setup_test_database() {
+//     try {
+//         $pdo = new PDO(
+//             "mysql:host=" . DB_HOST . ";charset=" . DB_CHARSET,
+//             DB_USER,
+//             DB_PASS
+//         );
         
-        // Créer la base de données de test
-        $pdo->exec("CREATE DATABASE IF NOT EXISTS " . DB_NAME);
-        $pdo->exec("USE " . DB_NAME);
+//         // Créer la base de données de test
+//         $pdo->exec("CREATE DATABASE IF NOT EXISTS " . DB_NAME);
+//         $pdo->exec("USE " . DB_NAME);
         
-        // Créer les tables
-        $schema = file_get_contents(ROOT_PATH . '/database/schema.sql');
-        $statements = explode(';', $schema);
+//         // Créer les tables
+//         $schema = file_get_contents(ROOT_PATH . '/database/schema.sql');
+//         $statements = explode(';', $schema);
         
-        foreach ($statements as $statement) {
-            $statement = trim($statement);
-            if (!empty($statement) && !str_starts_with($statement, '--')) {
-                $pdo->exec($statement);
-            }
-        }
+//         foreach ($statements as $statement) {
+//             $statement = trim($statement);
+//             if (!empty($statement) && !str_starts_with($statement, '--')) {
+//                 $pdo->exec($statement);
+//             }
+//         }
         
-        return true;
-    } catch (PDOException $e) {
-        error_log("Erreur création base de test : " . $e->getMessage());
-        return false;
-    }
-}
+//         return true;
+//     } catch (PDOException $e) {
+//         error_log("Erreur création base de test : " . $e->getMessage());
+//         return false;
+//     }
+// }
 
 /**
  * Fonction pour nettoyer la base de données de test
  */
-function cleanup_test_database() {
-    if (defined('TESTING') && DB_NAME === 'php_mvc_app_test') {
-        try {
-            $pdo = new PDO(
-                "mysql:host=" . DB_HOST . ";charset=" . DB_CHARSET,
-                DB_USER,
-                DB_PASS
-            );
+// function cleanup_test_database() {
+//     if (defined('TESTING') && DB_NAME === 'php_mvc_app_test') {
+//         try {
+//             $pdo = new PDO(
+//                 "mysql:host=" . DB_HOST . ";charset=" . DB_CHARSET,
+//                 DB_USER,
+//                 DB_PASS
+//             );
             
-            $pdo->exec("DROP DATABASE IF EXISTS " . DB_NAME);
-            return true;
-        } catch (PDOException $e) {
-            error_log("Erreur suppression base de test : " . $e->getMessage());
-            return false;
-        }
-    }
-    return false;
-}
+//             $pdo->exec("DROP DATABASE IF EXISTS " . DB_NAME);
+//             return true;
+//         } catch (PDOException $e) {
+//             error_log("Erreur suppression base de test : " . $e->getMessage());
+//             return false;
+//         }
+//     }
+//     return false;
+// }
 
 /**
  * Fonction d'aide pour les tests
  */
-function create_test_user($name = 'Test User', $email = 'test@example.com', $password = 'password123') {
-    return create_user($name, $email, $password);
-}
+// function create_test_user($name = 'Test User', $email = 'test@example.com', $password = 'password123') {
+//     return create_user($name, $email, $password);
+// }
 
 /**
  * Fonction pour vider les messages flash
@@ -126,8 +126,8 @@ function clear_flash_messages() {
 /**
  * Fonction pour simuler une connexion utilisateur
  */
-function login_test_user($user_id, $name = 'Test User', $email = 'test@example.com') {
-    $_SESSION['user_id'] = $user_id;
-    $_SESSION['user_name'] = $name;
-    $_SESSION['user_email'] = $email;
-} 
+// function login_test_user($user_id, $name = 'Test User', $email = 'test@example.com') {
+//     $_SESSION['user_id'] = $user_id;
+//     $_SESSION['user_name'] = $name;
+//     $_SESSION['user_email'] = $email;
+// } 

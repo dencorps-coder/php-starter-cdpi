@@ -24,11 +24,3 @@ function medias_show($id) {
     // Charger la vue avec le layout
     load_view_with_layout('home/media', $data);
 }
-
-/**
- * Affiche la liste de tous les médias (si nécessaire)
- */
-function medias_index() {
-    // Rediriger vers la page d'accueil qui affiche déjà les médias
-    redirect('');
-}

@@ -216,6 +216,9 @@ function update_media($id, $title, $media_type, $media_genre, $year, $stock, $de
  */
 function get_paginated_medias($limit = 20, $offset = 0)
 {
+   // cast to int to avoid SQL injection
+   $limit = (int) $limit;
+   $offset = (int) $offset;
    $query = "SELECT * FROM medias LIMIT ? OFFSET ?";
    return db_select($query, [$limit, $offset]);
 }
@@ -246,39 +249,40 @@ function get_medias_count()
  * @param int $offset Offset for pagination
  * @return array Matching rows
  */
-function search_medias($query = '', $type = '', $genre = '', $disponibilite = '', $limit = 20, $offset = 0) {
+function search_medias($query = '', $type = '', $genre = '', $disponibilite = '', $limit = 20, $offset = 0)
+{
    $sql = "SELECT * FROM medias WHERE 1=1";
    $params = [];
 
    // Search by title
    if (!empty($query)) {
-       $sql .= " AND title LIKE ?";
-       $params[] = '%' . $query . '%';
+      $sql .= " AND title LIKE ?";
+      $params[] = '%' . $query . '%';
    }
 
    // Filter by type (convert FR -> DB values)
    if (!empty($type)) {
-       $type_mapping = [
-           'livre' => 'book',
-           'film' => 'movie',
-           'jeu'  => 'game'
-       ];
-       $db_type = $type_mapping[$type] ?? $type;
-       if (in_array($db_type, ['book', 'movie', 'game'])) {
-           $sql .= " AND media_type = ?";
-           $params[] = $db_type;
-       }
+      $type_mapping = [
+         'livre' => 'book',
+         'film' => 'movie',
+         'jeu' => 'game'
+      ];
+      $db_type = $type_mapping[$type] ?? $type;
+      if (in_array($db_type, ['book', 'movie', 'game'])) {
+         $sql .= " AND media_type = ?";
+         $params[] = $db_type;
+      }
    }
 
    // Filter by genre
    if (!empty($genre)) {
-       $sql .= " AND media_genre LIKE ?";
-       $params[] = '%' . $genre . '%';
+      $sql .= " AND media_genre LIKE ?";
+      $params[] = '%' . $genre . '%';
    }
 
    // Filter by availability
    if ($disponibilite === 'disponible') {
-       $sql .= " AND stock > 0";
+      $sql .= " AND stock > 0";
    }
 
    // Order results
@@ -300,35 +304,36 @@ function search_medias($query = '', $type = '', $genre = '', $disponibilite = ''
  * @param string $disponibilite 'disponible' to restrict to stock > 0
  * @return int Total matching rows
  */
-function count_search_medias($query = '', $type = '', $genre = '', $disponibilite = '') {
+function count_search_medias($query = '', $type = '', $genre = '', $disponibilite = '')
+{
    $sql = "SELECT COUNT(*) as total FROM medias WHERE 1=1";
    $params = [];
 
    if (!empty($query)) {
-       $sql .= " AND title LIKE ?";
-       $params[] = '%' . $query . '%';
+      $sql .= " AND title LIKE ?";
+      $params[] = '%' . $query . '%';
    }
 
    if (!empty($type)) {
-       $type_mapping = [
-           'livre' => 'book',
-           'film' => 'movie',
-           'jeu'  => 'game'
-       ];
-       $db_type = $type_mapping[$type] ?? $type;
-       if (in_array($db_type, ['book', 'movie', 'game'])) {
-           $sql .= " AND media_type = ?";
-           $params[] = $db_type;
-       }
+      $type_mapping = [
+         'livre' => 'book',
+         'film' => 'movie',
+         'jeu' => 'game'
+      ];
+      $db_type = $type_mapping[$type] ?? $type;
+      if (in_array($db_type, ['book', 'movie', 'game'])) {
+         $sql .= " AND media_type = ?";
+         $params[] = $db_type;
+      }
    }
 
    if (!empty($genre)) {
-       $sql .= " AND media_genre LIKE ?";
-       $params[] = '%' . $genre . '%';
+      $sql .= " AND media_genre LIKE ?";
+      $params[] = '%' . $genre . '%';
    }
 
    if ($disponibilite === 'disponible') {
-       $sql .= " AND stock > 0";
+      $sql .= " AND stock > 0";
    }
 
    $result = db_select($sql, $params);
