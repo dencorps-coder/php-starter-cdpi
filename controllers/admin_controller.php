@@ -19,6 +19,11 @@ function admin_create()
    $errors = [];
 
    if (is_post()) {
+
+      if (!verify_csrf_token(post('csrf_token'))) {
+         $errors[] = 'Formulaire invalide ou expiré.';
+      }
+
       $title = clean_input(post('title'));
       $media_type = clean_input(post('type'));
       $media_genre = clean_input(post('genre'));
@@ -162,7 +167,7 @@ function admin_update($id)
 {
    if (!is_logged_in() || !is_user_admin()) {
       set_flash('error', 'Accès refusé. Vous devez être administrateur.');
-      redirect('home'); // or wherever you want non-admins to go
+      redirect('home');
       return;
    }
    $errors = [];
@@ -246,6 +251,11 @@ function admin_update($id)
    }
 
    if (is_post()) {
+
+      if (!verify_csrf_token(post('csrf_token'))) {
+         $errors[] = 'Formulaire invalide ou expiré.';
+      }
+
       $title = clean_input(post('title'));
       $media_type = clean_input(post('type'));
       $media_genre = clean_input(post('genre'));
@@ -377,6 +387,7 @@ function admin_rent()
    load_view_with_layout('admin/rent', ['rents' => $active_rents]);
 
 }
+
 function admin_delete($id)
 {
    if (!is_logged_in() || !is_user_admin()) {
@@ -397,11 +408,12 @@ function admin_delete($id)
 
 //  afficher tout les emprunts en retard
 // admin autorisé
-function admin_late() {
+function admin_late()
+{
    if (is_logged_in() && is_user_admin()) {
       var_dump('accepté comme admin');
       //on va pouvoir faire notre logique d'affiche
-   }else{
+   } else {
       //si ils sont pas admin on les redirige
       redirect('home');
    }
@@ -422,7 +434,7 @@ function admin_dashboard()
       'title' => "Admin Dashboard",
       'users' => $users
    ];
-   
+
    load_view_with_layout('admin/dashboard', $data);
 
 }

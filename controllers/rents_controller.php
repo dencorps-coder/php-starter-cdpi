@@ -67,7 +67,7 @@ function rents_create() {
     }
 
     // Afficher le formulaire de création
-    $medias = get_all_media(); // Depuis media_model
+    $medias = get_media_by_id($media_id); 
     $data = [
         'title' => 'Nouvel emprunt',
         'medias' => $medias
