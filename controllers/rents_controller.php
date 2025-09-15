@@ -19,7 +19,7 @@ function rents_index() {
 
     // 3. Récupérer les emprunts de cet utilisateur
     $rents = get_rents_by_user($user_id); // À créer dans models/rent_model.php
-
+    
     // 4. Vérifier si l'utilisateur peut encore emprunter (max 3)
     $can_borrow = count($rents) < 3;
 
@@ -32,6 +32,9 @@ function rents_index() {
 
     // 6. Charger la vue 'rents/index' avec le layout principal et les données
     load_view_with_layout('rents/index', $data);
+    
+    // load_view_with_layout('rents/create', $data);
+    
 }
 
 /**
@@ -69,7 +72,7 @@ function rents_create() {
     }
 
     // Afficher le formulaire de création
-    $medias = get_all_media(); // Depuis media_model
+    $medias = get_media_by_id($media_id); 
     $data = [
         'title' => 'Nouvel emprunt',
         'medias' => $medias

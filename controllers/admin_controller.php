@@ -2,6 +2,11 @@
 
 function admin_create()
 {
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home');
+      return;
+   }
    $data = [
       'title' => 'Create Media',
       'media_title' => post('title') ?? '',
@@ -14,6 +19,11 @@ function admin_create()
    $errors = [];
 
    if (is_post()) {
+
+      if (!verify_csrf_token(post('csrf_token'))) {
+         $errors[] = 'Formulaire invalide ou expiré.';
+      }
+
       $title = clean_input(post('title'));
       $media_type = clean_input(post('type'));
       $media_genre = clean_input(post('genre'));
@@ -155,6 +165,11 @@ function admin_create()
 
 function admin_update($id)
 {
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home');
+      return;
+   }
    $errors = [];
    $media_to_update = get_media_by_id($id);
 
@@ -162,7 +177,7 @@ function admin_update($id)
       'title' => 'Update Media',
       'media_title' => $media_to_update['title'],
       'type' => $media_to_update['media_type'],
-      'genre' => $media_to_update['genre'],
+      'genre' => $media_to_update['media_genre'],
       'year' => $media_to_update['year'],
       'stock' => $media_to_update['stock'],
       'description' => $media_to_update['description'],
@@ -236,6 +251,11 @@ function admin_update($id)
    }
 
    if (is_post()) {
+
+      if (!verify_csrf_token(post('csrf_token'))) {
+         $errors[] = 'Formulaire invalide ou expiré.';
+      }
+
       $title = clean_input(post('title'));
       $media_type = clean_input(post('type'));
       $media_genre = clean_input(post('genre'));
@@ -303,7 +323,7 @@ function admin_update($id)
 
                $movie_result = update_movie(
                   $id,
-                  (int)$creator_id,
+                  (int) $creator_id,
                   $duration,
                   clean_input(post('classification'))
                );
@@ -356,7 +376,65 @@ function admin_update($id)
    load_view_with_layout('admin/update', $data);
 }
 
+/**
+ * page de gestion de rent pour les admin !
+ */
+function admin_rent()
+{
+   //avec le model recuperer les rent en cours
+   $active_rents = get_all_active_rents();
+   //les envoyer a la vue ! 
+   load_view_with_layout('admin/rent', ['rents' => $active_rents]);
+
+}
+
 function admin_delete($id)
 {
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home'); // or wherever you want non-admins to go
+      return;
+   }
+   $media_to_delete = delete_media($id);
+
+   if (!$media_to_delete) {
+      set_flash('error', "Erreur lors de supprimation du media.");
+   } else {
+      set_flash('error', "Media supprime avec succes.");
+      redirect('home');
+      return;
+   }
+}
+
+//  afficher tout les emprunts en retard
+// admin autorisé
+function admin_late()
+{
+   if (is_logged_in() && is_user_admin()) {
+      var_dump('accepté comme admin');
+      //on va pouvoir faire notre logique d'affiche
+   } else {
+      //si ils sont pas admin on les redirige
+      redirect('home');
+   }
+   // user pas autorisé
+}
+
+function admin_dashboard()
+{
+   if (!is_logged_in() || !is_user_admin()) {
+      set_flash('error', 'Accès refusé. Vous devez être administrateur.');
+      redirect('home');
+      return;
+   }
+
+   $users = get_all_users_dashboard();
+
+   $data = [
+      'title' => "Admin Dashboard",
+      'users' => $users
+   ];
+
+   load_view_with_layout('admin/dashboard', $data);
 
 }

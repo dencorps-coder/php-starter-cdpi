@@ -10,13 +10,21 @@
             <?php endif; ?>
         </div>
     </div>
-    
+
+    <div class="media-actions">
+        <?php if ((is_logged_in()) && (is_admin())): ?>
+            <a href="<?php echo url('medias/create'); ?>" class="btn btn-pink">
+                ➕ Ajouter un média
+            </a>
+        <?php endif; ?>
+    </div>
+
     <!-- Barre de recherche -->
     <form class="search-form" method="GET" action="<?php echo url('search'); ?>">
         <input type="text" name="q" placeholder="Recherche par titre" class="search-input">
         <button type="submit" class="btn btn-pink">Rechercher</button>
     </form>
-    
+
     <!-- Filtres -->
     <div class="media-categories">
         <form class="filters-form" method="GET" action="<?php echo url('search'); ?>">
@@ -48,6 +56,8 @@
             <button type="submit" class="btn btn-pink">Filtrer</button>
         </form>
     </div>
+
+
     <section class="media-grid">
         <?php foreach ($data['medias'] as $media): ?>
             <?php
@@ -64,13 +74,26 @@
             <div class="media-card">
                 <div class="media-image-container">
                     <img src="<?php echo $imagePath; ?>"
-                        alt="<?php if ($media['media_type'] == 'book'): ?>Livre<?php elseif ($media['media_type'] == 'movie'): ?>Film<?php elseif ($media['media_type'] == 'game'): ?>Jeu<?php endif; ?>" class="media-image">
+                        alt="<?php if ($media['media_type'] == 'book'): ?>Livre<?php elseif ($media['media_type'] == 'movie'): ?>Film<?php elseif ($media['media_type'] == 'game'): ?>Jeu<?php endif; ?>"
+                        class="media-image">
                 </div>
                 <div class="media-content">
+                    <!-- Type (Livre / Film / Jeu) -->
+                    <span class="media-type media-type-<?php e($media['media_type']); ?>">
+                        <?php if ($media['media_type'] == 'book'): ?>
+                            📖 Livre
+                        <?php elseif ($media['media_type'] == 'movie'): ?>
+                            🎬 Film
+                        <?php else: ?>
+                            🎮 Jeu
+                        <?php endif; ?>
+                    </span>
+
                     <h2><?php e($media['title']); ?></h2>
                     <p class="media-stock">Stock: <?php e($media['stock']); ?></p>
+
                     <div class="media-actions">
-                        <a href="<?php echo url('medias/show/' . $media['id']); ?>" class="btn btn-pink btn-sm">
+                        <a href="<?php echo url('home/media/' . $media['id']); ?>" class="btn btn-pink btn-sm">
                             Voir
                         </a>
                     </div>
@@ -78,4 +101,26 @@
             </div>
         <?php endforeach; ?>
     </section>
+
+    <!-- pagination -->
+    <?php if ($data['total_pages'] > 1): ?>
+        <div class="pagination">
+            <?php if ($data['current_page'] > 1): ?>
+                <a href="?page=<?php echo $data['current_page'] - 1; ?>" class="btn btn-pink">Précédent</a>
+            <?php endif; ?>
+
+            <?php for ($i = 1; $i <= $data['total_pages']; $i++): ?>
+                <?php if ($i == $data['current_page']): ?>
+                    <span class="btn btn-pink active"><?php echo $i; ?></span>
+                <?php else: ?>
+                    <a href="?page=<?php echo $i; ?>" class="btn btn-pink"><?php echo $i; ?></a>
+                <?php endif; ?>
+            <?php endfor; ?>
+
+            <?php if ($data['current_page'] < $data['total_pages']): ?>
+                <a href="?page=<?php echo $data['current_page'] + 1; ?>" class="btn btn-pink">Suivant</a>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
 </section>

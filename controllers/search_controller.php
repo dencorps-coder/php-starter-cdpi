@@ -9,50 +9,18 @@ function search_index() {
     $type = clean_input(get('type', ''));
     $genre = clean_input(get('genre', ''));
     $disponibilite = clean_input(get('disponibilite', ''));
-    
-    // Construction de la requête SQL de base
-    $sql = "SELECT * FROM medias WHERE 1=1";
-    $params = [];
-    
-    // Filtrer par titre (recherche partielle)
-    if (!empty($query)) {
-        $sql .= " AND title LIKE ?";
-        $params[] = '%' . $query . '%';
-    }
-    
-    // Filtrer par type de média
-    if (!empty($type)) {
-        // Conversion des noms français vers les valeurs DB
-        $type_mapping = [
-            'livre' => 'book',
-            'film' => 'movie', 
-            'jeu' => 'game'
-        ];
-        
-        $db_type = $type_mapping[$type] ?? $type;
-        if (in_array($db_type, ['book', 'movie', 'game'])) {
-            $sql .= " AND media_type = ?";
-            $params[] = $db_type;
-        }
-    }
-    
-    // Filtrer par genre
-    if (!empty($genre)) {
-        $sql .= " AND media_genre LIKE ?";
-        $params[] = '%' . $genre . '%';
-    }
-    
-    // Filtrer par disponibilité
-    if ($disponibilite === 'disponible') {
-        $sql .= " AND stock > 0";
-    }
-    
-    // Ordonner les résultats
-    $sql .= " ORDER BY title ASC";
-    
-    // Exécuter la requête
-    $medias = db_select($sql, $params);
-    
+
+    // Pagination setup
+    $per_page = 20;
+    $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
+    $offset = ($page - 1) * $per_page;
+
+    // Fetch data from model
+    $medias = search_medias($query, $type, $genre, $disponibilite, $per_page, $offset);
+    $total_results = count_search_medias($query, $type, $genre, $disponibilite);
+    $total_pages = ceil($total_results / $per_page);
+
+    // Pass to view
     $data = [
         'title' => 'Recherche dans les médias',
         'medias' => $medias,
@@ -60,8 +28,10 @@ function search_index() {
         'type' => $type,
         'genre' => $genre,
         'disponibilite' => $disponibilite,
-        'total_results' => count($medias)
+        'total_results' => $total_results,
+        'current_page' => $page,
+        'total_pages' => $total_pages
     ];
-    
+
     load_view_with_layout('search/index', $data);
 }

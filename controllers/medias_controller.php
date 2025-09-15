@@ -22,7 +22,7 @@ function medias_show($id) {
     ];
     
     // Charger la vue avec le layout
-    load_view_with_layout('medias/show', $data);
+    load_view_with_layout('home/media', $data);
 }
 
 /**

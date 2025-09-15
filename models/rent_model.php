@@ -41,15 +41,16 @@ function create_rent($user_id, $media_id) {
     return db_execute($query, [$user_id, $media_id]);
 }
 
-/**
- * Récupère un emprunt par son id
- * @param int $rent_id
- * @return array|false
- */
-function get_rent_by_id($rent_id) {
-    $query = "SELECT * FROM rents WHERE id = ?";
-    return db_select_one($query, [$rent_id]);
-}
+// /**
+//  * Récupère un emprunt par son id
+//  * @param int $rent_id
+//  * @return array|false
+//  */
+// function get_rent_by_id($rent_id)
+// {
+//     $query = "SELECT * FROM rents WHERE id = ?";
+//     return db_select_one($query, [$rent_id]);
+// }
 
 /**
  * Marque un emprunt comme retourné
@@ -66,8 +67,9 @@ function return_rent($rent_id) {
  * Récupère tous les emprunts avec les informations des médias et utilisateurs
  * @return array
  */
-function get_all_rents_with_details() {
-    $query = "SELECT r.*, CONCAT(u.first_name, ' ', u.last_name) as username, m.title as media_title, m.media_type 
+function get_all_rents_with_details()
+{
+    $query = "SELECT r.*, u.username, m.title as media_title, m.type as media_type 
               FROM rents r 
               JOIN users u ON r.user_id = u.id 
               JOIN medias m ON r.media_id = m.id 
@@ -100,3 +102,27 @@ function get_late_rents() {
               WHERE r.date_returned IS NULL AND DATE_ADD(r.date_created, INTERVAL 14 DAY) < NOW()";
     return db_select($query);
 }
+
+
+/**
+ * recuperer tous les rents en cours
+ */
+function get_all_active_rents()
+{
+    //je prépare ma requete sql
+    $query = "SELECT id, user_id, media_id, date_created
+              FROM rents 
+              WHERE date_returned
+              IS NULL";
+    return db_select($query);
+
+}
+
+// function is_user_admin() 
+// {
+//     $query = "SELECT first_name, last_name, role
+//     FROM users
+//     WHERE email = 'admin'";
+//     return db_select($query);
+
+// }

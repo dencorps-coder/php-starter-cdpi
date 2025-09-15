@@ -19,10 +19,10 @@
                     ? url($media['image'])
                     : (
                         $media['media_type'] === 'book'
-                        ? url('assets/uploads/covers/book.jpg')
+                        ? url('assets/images/media/book.jpg')
                         : ($media['media_type'] === 'movie'
-                            ? url('assets/uploads/covers/movie.jpg')
-                            : url('assets/uploads/covers/game.jpg'))
+                            ? url('assets/images/media/movie.jpg')
+                            : url('assets/images/media/game.jpg'))
                     );
                 ?>
                 <img src="<?php echo $imagePath; ?>" 
@@ -76,20 +76,16 @@
 
                 <div class="media-actions-large">
                     <?php if ($media['stock'] > 0 && is_logged_in()): ?>
-                        <form method="POST" action="<?php echo url('rents/create-direct'); ?>" style="display: inline;">
-                            <input type="hidden" name="csrf_token" value="<?php echo csrf_token(); ?>">
-                            <input type="hidden" name="media_id" value="<?php echo $media['id']; ?>">
-                            <button type="submit" class="btn btn-pink" onclick="return confirm('Êtes-vous sûr de vouloir emprunter ce média ?')">
-                                📅 Emprunter
-                            </button>
-                        </form>
+                        <a href="<?php echo url('rents/create/' . $media['id']); ?>" class="btn btn-pink">
+                            📅 Emprunter
+                        </a>
                     <?php endif; ?>
                     
-                    <?php if (is_admin()): ?>
-                        <a href="<?php echo url('medias/edit/' . $media['id']); ?>" class="btn btn-secondary">
+                    <?php if (is_logged_in() && (is_user_admin())): ?>
+                        <a href="<?php echo url('admin/update/' . $media['id']); ?>" class="btn btn-secondary">
                             ✏️ Modifier
                         </a>
-                        <a href="<?php echo url('medias/delete/' . $media['id']); ?>" class="btn btn-danger">
+                        <a href="<?php echo url('admin/delete/' . $media['id']); ?>" class="btn btn-danger">
                             🗑️ Supprimer
                         </a>
                     <?php endif; ?>
@@ -101,6 +97,10 @@
         <div class="media-technical-info">
             <h3>Informations techniques</h3>
             <div class="info-grid">
+                <div class="info-item">
+                    <label>ID :</label>
+                    <span><?php e($media['id']); ?></span>
+                </div>
                 <div class="info-item">
                     <label>Type :</label>
                     <span><?php e(ucfirst($media['media_type'])); ?></span>
