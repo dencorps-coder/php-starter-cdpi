@@ -68,7 +68,7 @@ $database_connection = null;
 // ✅ Fonctions avec préfixes
 function home_index() { }           // Contrôleur home, action index
 function get_user_by_id($id) { }    // Modèle user, récupération
-function create_user($data) { }     // Modèle user, création
+function create_user($first_name, $last_name, $email, $password) { }     // Modèle user, création
 function db_select($query) { }      // Système DB, sélection
 
 // ✅ Constantes
@@ -134,11 +134,12 @@ function get_user_by_id($id) {
 /**
  * Création d'un utilisateur
  */
-function create_user($name, $email, $password) {
+// Exemple de fonction create_user (dans models/user_model.php)
+function create_user($first_name, $last_name, $email, $password) {
     $hashed_password = hash_password($password);
-    $query = "INSERT INTO users (name, email, password, created_at) VALUES (?, ?, ?, NOW())";
+    $query = "INSERT INTO users (first_name, last_name, email, password) VALUES (?, ?, ?, ?)";
     
-    if (db_execute($query, [$name, $email, $hashed_password])) {
+    if (db_execute($query, [$first_name, $last_name, $email, $hashed_password])) {
         return db_last_insert_id();
     }
     
@@ -480,9 +481,9 @@ function validate_user_data($data) {
 - **Données de test** séparées
 
 ```php
-// Fonction de test
-function create_test_user($name = 'Test User', $email = 'test@example.com') {
-    return create_user($name, $email, 'password123');
+// Exemple de fonction de test (dans bootstrap.php)
+function create_test_user($name = 'Test User', $email = 'test@example.com', $password = 'password123') {
+    return create_user($name, $email, $password);
 }
 
 // Configuration de test

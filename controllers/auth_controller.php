@@ -16,6 +16,14 @@ function auth_login() {
     ];
     
     if (is_post()) {
+        // Vérification du token CSRF
+        $csrf_token = post('csrf_token');
+        if (empty($csrf_token) || !verify_csrf_token($csrf_token)) {
+            set_flash('error', 'Token CSRF invalide. Veuillez réessayer.');
+            redirect('auth/login');
+            return;
+        }
+        
         $email = clean_input(post('email'));
         $password = post('password');
         
@@ -57,6 +65,14 @@ function auth_register() {
     ];
     
     if (is_post()) {
+        // Vérification du token CSRF
+        $csrf_token = post('csrf_token');
+        if (empty($csrf_token) || !verify_csrf_token($csrf_token)) {
+            set_flash('error', 'Token CSRF invalide. Veuillez réessayer.');
+            redirect('auth/register');
+            return;
+        }
+        
         $first_name = clean_input(post('first_name'));
         $last_name = clean_input(post('last_name'));
         $email = clean_input(post('email'));

@@ -24,6 +24,21 @@
             </div>
         <?php endif; ?>
 
+        <!-- Vérification de la limite d'emprunts -->
+        <?php 
+        $user_id = current_user_id();
+        $current_rents = get_rents_by_user($user_id);
+        if (count($current_rents) >= 3): 
+        ?>
+            <div class="alert alert-warning">
+                <strong>Limite atteinte !</strong> Vous avez déjà 3 emprunts en cours. 
+                Vous devez retourner un média avant d'en emprunter un nouveau.
+                <a href="<?php echo url('rents'); ?>" class="btn btn-outline" style="margin-top: 1rem;">
+                    Voir mes emprunts
+                </a>
+            </div>
+        <?php endif; ?>
+
         <!-- Formulaire de sélection -->
         <div class="rent-create-form">
             <form method="POST" action="<?php echo url('rents/create'); ?>">

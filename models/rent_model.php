@@ -8,15 +8,13 @@
  * @return array
  */
 function get_rents_by_user($user_id) {
-    // Vérifier d'abord si la colonne status existe
-    try {
-        $query = "SELECT * FROM rents WHERE user_id = ? AND status = 'active'";
-        return db_select($query, [$user_id]);
-    } catch (PDOException $e) {
-        // Si la colonne status n'existe pas, utiliser une requête sans status
-        $query = "SELECT * FROM rents WHERE user_id = ?";
-        return db_select($query, [$user_id]);
-    }
+    // Récupérer tous les emprunts actifs avec les informations du média
+    $query = "SELECT r.*, m.title as media_title, m.media_type, m.description 
+              FROM rents r 
+              LEFT JOIN medias m ON r.media_id = m.id 
+              WHERE r.user_id = ? AND r.date_returned IS NULL 
+              ORDER BY r.date_created DESC";
+    return db_select($query, [$user_id]);
 }
 
 /**
@@ -25,16 +23,10 @@ function get_rents_by_user($user_id) {
  * @return bool
  */
 function user_has_late_rents($user_id) {
-    try {
-        $query = "SELECT COUNT(*) as late FROM rents WHERE user_id = ? AND status = 'active' AND DATE_ADD(date_created, INTERVAL 14 DAY) < NOW()";
-        $result = db_select_one($query, [$user_id]);
-        return $result && $result['late'] > 0;
-    } catch (PDOException $e) {
-        // Si la colonne status n'existe pas, vérifier seulement la date
-        $query = "SELECT COUNT(*) as late FROM rents WHERE user_id = ? AND DATE_ADD(date_created, INTERVAL 14 DAY) < NOW()";
-        $result = db_select_one($query, [$user_id]);
-        return $result && $result['late'] > 0;
-    }
+    // Vérifier les emprunts en retard (date_returned IS NULL et date dépassée)
+    $query = "SELECT COUNT(*) as late FROM rents WHERE user_id = ? AND date_returned IS NULL AND DATE_ADD(date_created, INTERVAL 14 DAY) < NOW()";
+    $result = db_select_one($query, [$user_id]);
+    return $result && $result['late'] > 0;
 }
 
 /**
@@ -44,14 +36,9 @@ function user_has_late_rents($user_id) {
  * @return bool
  */
 function create_rent($user_id, $media_id) {
-    try {
-        $query = "INSERT INTO rents (user_id, media_id, date_created, status) VALUES (?, ?, NOW(), 'active')";
-        return db_execute($query, [$user_id, $media_id]);
-    } catch (PDOException $e) {
-        // Si la colonne status n'existe pas, insérer sans status
-        $query = "INSERT INTO rents (user_id, media_id, date_created) VALUES (?, ?, NOW())";
-        return db_execute($query, [$user_id, $media_id]);
-    }
+    // Créer un nouvel emprunt (date_returned sera NULL par défaut)
+    $query = "INSERT INTO rents (user_id, media_id, date_created) VALUES (?, ?, NOW())";
+    return db_execute($query, [$user_id, $media_id]);
 }
 
 /**
@@ -70,15 +57,9 @@ function get_rent_by_id($rent_id) {
  * @return bool
  */
 function return_rent($rent_id) {
-    try {
-        $query = "UPDATE rents SET status = 'finished' WHERE id = ?";
-        return db_execute($query, [$rent_id]);
-    } catch (PDOException $e) {
-        // Si la colonne status n'existe pas, on ne peut pas marquer comme retourné
-        // On peut supprimer l'emprunt ou ajouter une colonne return_date
-        $query = "DELETE FROM rents WHERE id = ?";
-        return db_execute($query, [$rent_id]);
-    }
+    // Marquer l'emprunt comme retourné en mettant la date de retour
+    $query = "UPDATE rents SET date_returned = NOW() WHERE id = ?";
+    return db_execute($query, [$rent_id]);
 }
 
 /**
@@ -100,7 +81,8 @@ function get_all_rents_with_details() {
  * @return bool
  */
 function is_media_borrowed($media_id) {
-    $query = "SELECT COUNT(*) as count FROM rents WHERE media_id = ? AND status = 'active'";
+    // Vérifier si un média est emprunté (date_returned IS NULL)
+    $query = "SELECT COUNT(*) as count FROM rents WHERE media_id = ? AND date_returned IS NULL";
     $result = db_select_one($query, [$media_id]);
     return $result && $result['count'] > 0;
 }
@@ -110,10 +92,11 @@ function is_media_borrowed($media_id) {
  * @return array
  */
 function get_late_rents() {
+    // Récupérer les emprunts en retard (date_returned IS NULL et date dépassée)
     $query = "SELECT r.*, CONCAT(u.first_name, ' ', u.last_name) as username, m.title as media_title 
               FROM rents r 
               JOIN users u ON r.user_id = u.id 
               JOIN medias m ON r.media_id = m.id 
-              WHERE r.status = 'active' AND DATE_ADD(r.date_created, INTERVAL 14 DAY) < NOW()";
+              WHERE r.date_returned IS NULL AND DATE_ADD(r.date_created, INTERVAL 14 DAY) < NOW()";
     return db_select($query);
 }

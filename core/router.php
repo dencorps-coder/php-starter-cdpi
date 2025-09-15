@@ -51,7 +51,8 @@ function dispatch() {
     // Charger le contrôleur
     require_once $controller_file;
     
-    // Nom de la fonction d'action
+    // Nom de la fonction d'action (remplacer les tirets par des underscores)
+    $action_name = str_replace('-', '_', $action_name);
     $action_function = $controller_name . '_' . $action_name;
     
     // Vérifier si l'action existe

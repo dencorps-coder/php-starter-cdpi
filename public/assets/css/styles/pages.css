@@ -1034,6 +1034,61 @@
 }
 
 /* ===============================
+   PAGE RENTS - STYLES SPECIFIQUES
+   =============================== */
+
+/* Styles pour la page des emprunts */
+.rents-section .rent-info p {
+    color: #000 !important;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.rents-section .rent-info strong {
+    color: #000 !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.rents-section .rent-late {
+    color: #dc3545 !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.rents-section .rent-warning {
+    color: #ff8c00 !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.rents-section .rent-ok {
+    color: #28a745 !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Styles pour les cartes d'emprunts */
+.rents-section .rent-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.rents-section .rent-card h3 {
+    color: #000 !important;
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+.rents-section .rent-status {
+    color: #000 !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ===============================
    PAGE CONTACT - STYLE MODERNE
    =============================== */
 

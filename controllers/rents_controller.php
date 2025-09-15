@@ -47,8 +47,13 @@ function rents_create() {
         $media_id = $_POST['media_id'] ?? null;
 
         if ($media_id) {
+            // Vérifier si l'utilisateur peut encore emprunter (max 3)
+            $current_rents = get_rents_by_user($user_id);
+            if (count($current_rents) >= 3) {
+                $_SESSION['error'] = "Vous avez atteint la limite de 3 emprunts simultanés";
+            }
             // Vérifier si le média est déjà emprunté
-            if (is_media_borrowed($media_id)) {
+            elseif (is_media_borrowed($media_id)) {
                 $_SESSION['error'] = "Ce média est déjà emprunté";
             } else {
                 // Créer l'emprunt
@@ -74,19 +79,87 @@ function rents_create() {
 }
 
 /**
+ * Créer un emprunt directement (depuis la page de détail du média)
+ */
+function rents_create_direct() {
+    if (!is_logged_in()) {
+        redirect('auth/login');
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        // Vérification du token CSRF
+        $csrf_token = $_POST['csrf_token'] ?? '';
+        if (empty($csrf_token) || !verify_csrf_token($csrf_token)) {
+            $_SESSION['error'] = 'Token CSRF invalide. Veuillez réessayer.';
+            redirect('rents');
+            return;
+        }
+        
+        $user_id = current_user_id();
+        $media_id = $_POST['media_id'] ?? null;
+
+        if ($media_id) {
+            // Vérifier si l'utilisateur peut encore emprunter (max 3)
+            $current_rents = get_rents_by_user($user_id);
+            if (count($current_rents) >= 3) {
+                $_SESSION['error'] = "Vous avez atteint la limite de 3 emprunts simultanés";
+            }
+            // Vérifier si le média est déjà emprunté
+            elseif (is_media_borrowed($media_id)) {
+                $_SESSION['error'] = "Ce média est déjà emprunté";
+            } else {
+                // Créer l'emprunt directement
+                if (create_rent($user_id, $media_id)) {
+                    $_SESSION['success'] = "Emprunt créé avec succès ! Vous pouvez le voir dans 'Mes emprunts'";
+                } else {
+                    $_SESSION['error'] = "Erreur lors de la création de l'emprunt";
+                }
+            }
+        } else {
+            $_SESSION['error'] = "ID du média manquant";
+        }
+        
+        redirect('rents');
+    } else {
+        // Si ce n'est pas une requête POST, rediriger vers la page d'accueil
+        redirect('');
+    }
+}
+
+/**
  * Retourner un emprunt
  */
-function rents_return() {
+function rents_return($rent_id = null) {
     if (!is_logged_in()) { 
         redirect('auth/login');
     }
 
-    $rent_id = $_GET['id'] ?? null;
+    // L'ID est passé en paramètre depuis l'URL (rents/return/4)
+    if (!$rent_id) {
+        $_SESSION['error'] = "ID d'emprunt manquant";
+        redirect('rents');
+        return;
+    }
     
-    if ($rent_id && return_rent($rent_id)) {
+    // Vérifier que l'emprunt appartient à l'utilisateur connecté
+    $rent = get_rent_by_id($rent_id);
+    if (!$rent) {
+        $_SESSION['error'] = "Emprunt introuvable (ID: $rent_id)";
+        redirect('rents');
+        return;
+    }
+    
+    if ($rent['user_id'] != current_user_id()) {
+        $_SESSION['error'] = "Vous n'êtes pas autorisé à retourner cet emprunt";
+        redirect('rents');
+        return;
+    }
+    
+    // Marquer l'emprunt comme retourné
+    if (return_rent($rent_id)) {
         $_SESSION['success'] = "Emprunt retourné avec succès !";
     } else {
-        $_SESSION['error'] = "Erreur lors du retour";
+        $_SESSION['error'] = "Erreur lors du retour de l'emprunt (ID: $rent_id)";
     }
     
     redirect('rents');

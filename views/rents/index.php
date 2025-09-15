@@ -131,11 +131,11 @@
                                 -->
                                 <h3><?php echo escape($rent['media_title'] ?? 'Média inconnu'); ?></h3>
                                 <!-- Badge de statut avec couleur dynamique -->
-                                <span class="rent-status status-<?php echo isset($rent['status']) ? $rent['status'] : 'active'; ?>">
+                                <span class="rent-status status-<?php echo (isset($rent['date_returned']) && $rent['date_returned'] === null) ? 'active' : 'finished'; ?>">
                                     <!-- 
                                         Vérification si la colonne status existe, sinon considérer comme 'active'
                                     -->
-                                    <?php echo (isset($rent['status']) && $rent['status'] === 'active') ? 'En cours' : 'Terminé'; ?>
+                                    <?php echo (isset($rent['date_returned']) && $rent['date_returned'] === null) ? 'En cours' : 'Terminé'; ?>
                                 </span>
                             </div>
                             
@@ -215,21 +215,5 @@
             <!-- Fin du if/else pour afficher soit la liste soit le message vide -->
         </div>
 
-        <!-- 
-            ===========================================
-            ACTIONS RAPIDES
-            ===========================================
-            Boutons pour naviguer vers d'autres pages
-        -->
-        <div class="rents-actions">
-            <!-- Lien vers la page des médias pour en emprunter d'autres -->
-            <a href="<?php echo url('medias'); ?>" class="btn btn-outline">
-                Parcourir les médias
-            </a>
-            <!-- Lien vers la page de test (pour le débogage) -->
-            <a href="<?php echo url('rents/test'); ?>" class="btn btn-secondary">
-                <i class="fas fa-cog"></i> Test des fonctions
-            </a>
-        </div>
     </div>
 </section>

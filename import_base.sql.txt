@@ -1,0 +1,195 @@
+-- --------------------------------------------------------
+-- Host:                         127.0.0.1
+-- Server version:               8.4.3 - MySQL Community Server - GPL
+-- Server OS:                    Win64
+-- HeidiSQL Version:             12.8.0.6908
+-- --------------------------------------------------------
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+
+-- Dumping database structure for db_mediatheque
+DROP DATABASE IF EXISTS `db_mediatheque`;
+CREATE DATABASE IF NOT EXISTS `db_mediatheque` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `db_mediatheque`;
+
+-- Dumping structure for table db_mediatheque.creators
+DROP TABLE IF EXISTS `creators`;
+CREATE TABLE IF NOT EXISTS `creators` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table db_mediatheque.creators: ~9 rows (approximately)
+DELETE FROM `creators`;
+INSERT INTO `creators` (`id`, `name`) VALUES
+	(10, 'book auteur test'),
+	(5, 'Christopher Nolan'),
+	(9, 'directeur de film 2'),
+	(8, 'film directeur'),
+	(2, 'George R.R. Martin'),
+	(1, 'J.K. Rowling'),
+	(3, 'Nintendo Studio'),
+	(6, 'Quentin Tarantino'),
+	(11, 'test studio game'),
+	(4, 'Ubisoft');
+
+-- Dumping structure for table db_mediatheque.medias
+DROP TABLE IF EXISTS `medias`;
+CREATE TABLE IF NOT EXISTS `medias` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) NOT NULL,
+  `media_type` enum('book','movie','game') NOT NULL,
+  `media_genre` enum('action','fantasy','sci-fi','horror','crime','rpg','fps','mmo','strategy','romance','history','biography','documentary') NOT NULL,
+  `year` int DEFAULT NULL,
+  `stock` int DEFAULT (1),
+  `description` varchar(500) DEFAULT NULL,
+  `image` varchar(250) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table db_mediatheque.medias: ~18 rows (approximately)
+DELETE FROM `medias`;
+INSERT INTO `medias` (`id`, `title`, `media_type`, `media_genre`, `year`, `stock`, `description`, `image`) VALUES
+	(1, 'Harry Potter and the Philosopher\'s Stone', 'book', 'fantasy', 1997, 5, 'First book in the Harry Potter series.', NULL),
+	(2, 'A Game of Thrones', 'book', 'fantasy', 1996, 3, 'First book in the A Song of Ice and Fire series.', NULL),
+	(3, 'A Clash of Kings', 'book', 'history', 1998, 2, 'Second book in the A Song of Ice and Fire series.', NULL),
+	(4, 'Inception', 'movie', 'sci-fi', 2010, 4, 'A mind-bending thriller directed by Christopher Nolan.', NULL),
+	(5, 'Pulp Fiction', 'movie', 'crime', 1994, 2, 'Cult classic directed by Quentin Tarantino.', NULL),
+	(6, 'Interstellar', 'movie', 'sci-fi', 2014, 3, 'Space exploration epic directed by Christopher Nolan.', NULL),
+	(7, 'The Legend of Zelda: Breath of the Wild', 'game', 'fantasy', 2017, 6, 'Open-world adventure game by Nintendo.', NULL),
+	(8, 'Assassin\'s Creed Valhalla', 'game', 'action', 2020, 4, 'Action-adventure game by Ubisoft.', NULL),
+	(9, 'Super Mario Odyssey', 'game', 'fantasy', 2017, 5, '3D platform game by Nintendo.', NULL),
+	(12, 'test 1', 'movie', 'action', 1950, 2, 'test', NULL),
+	(13, 'dsad', 'game', 'fantasy', 1950, 2, 'asda', 'assets/images/media/img_68ba927de04613.39358363.jpeg'),
+	(14, 'dsadda', 'movie', 'fantasy', 1903, 3, 'sdasd', NULL),
+	(27, 'film test', 'movie', 'action', 2000, 1, 'film desc', NULL),
+	(28, 'film test 2', 'movie', 'horror', 2002, 1, 'film test 2', NULL),
+	(29, 'book test', 'book', 'fantasy', 1999, 1, 'book test desc', NULL),
+	(30, 'game test', 'game', 'mmo', 2000, 1, 'game test desc', NULL),
+	(31, 'Ass Creed', 'game', 'action', 2007, 5, 'ACreed desc', NULL),
+	(33, 'Ass Creed 2', 'game', 'history', 2009, 3, 'tesfasaf', NULL);
+
+-- Dumping structure for table db_mediatheque.books
+DROP TABLE IF EXISTS `books`;
+CREATE TABLE IF NOT EXISTS `books` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `media_id` int NOT NULL,
+  `author` int NOT NULL,
+  `isbn` varchar(13) DEFAULT NULL,
+  `page_nbr` int DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `isbn` (`isbn`),
+  KEY `media_id` (`media_id`),
+  KEY `author` (`author`),
+  CONSTRAINT `books_ibfk_1` FOREIGN KEY (`media_id`) REFERENCES `medias` (`id`),
+  CONSTRAINT `books_ibfk_2` FOREIGN KEY (`author`) REFERENCES `creators` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table db_mediatheque.books: ~3 rows (approximately)
+DELETE FROM `books`;
+INSERT INTO `books` (`id`, `media_id`, `author`, `isbn`, `page_nbr`) VALUES
+	(1, 1, 1, '9780747532743', 223),
+	(2, 2, 2, '9780553103540', 694),
+	(3, 3, 2, '9780553108033', NULL),
+	(4, 29, 10, '5132482154', NULL);
+
+-- Dumping structure for table db_mediatheque.movies
+DROP TABLE IF EXISTS `movies`;
+CREATE TABLE IF NOT EXISTS `movies` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `media_id` int NOT NULL,
+  `director` int NOT NULL,
+  `duration` int DEFAULT NULL,
+  `classification` enum('12','16','18') NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `media_id` (`media_id`),
+  KEY `director` (`director`),
+  CONSTRAINT `movies_ibfk_1` FOREIGN KEY (`media_id`) REFERENCES `medias` (`id`),
+  CONSTRAINT `movies_ibfk_2` FOREIGN KEY (`director`) REFERENCES `creators` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table db_mediatheque.movies: ~5 rows (approximately)
+DELETE FROM `movies`;
+INSERT INTO `movies` (`id`, `media_id`, `director`, `duration`, `classification`) VALUES
+	(1, 4, 5, 148, '12'),
+	(2, 5, 6, 154, '16'),
+	(3, 6, 5, 169, '12'),
+	(4, 27, 8, NULL, '18'),
+	(5, 28, 9, NULL, '16');
+
+-- Dumping structure for table db_mediatheque.games
+DROP TABLE IF EXISTS `games`;
+CREATE TABLE IF NOT EXISTS `games` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `media_id` int NOT NULL,
+  `platform` enum('PC','PlayStation','Xbox','Nintendo','Mobile') DEFAULT NULL,
+  `studio` int NOT NULL,
+  `minimum_age` enum('3','7','12','16','18') DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `media_id` (`media_id`),
+  KEY `studio` (`studio`),
+  CONSTRAINT `games_ibfk_1` FOREIGN KEY (`media_id`) REFERENCES `medias` (`id`),
+  CONSTRAINT `games_ibfk_2` FOREIGN KEY (`studio`) REFERENCES `creators` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table db_mediatheque.games: ~6 rows (approximately)
+DELETE FROM `games`;
+INSERT INTO `games` (`id`, `media_id`, `platform`, `studio`, `minimum_age`) VALUES
+	(1, 7, 'Nintendo', 3, '12'),
+	(2, 8, 'PC', 4, '18'),
+	(3, 9, 'Nintendo', 3, '7'),
+	(4, 30, 'PC', 11, '12'),
+	(5, 31, 'Xbox', 4, '18'),
+	(6, 33, 'PC', 4, '18');
+
+-- Dumping structure for table db_mediatheque.users
+DROP TABLE IF EXISTS `users`;
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `first_name` varchar(50) NOT NULL,
+  `last_name` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` char(60) NOT NULL,
+  `role` enum('user','admin') NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table db_mediatheque.users: ~0 rows (approximately)
+DELETE FROM `users`;
+INSERT INTO `users` (`id`, `first_name`, `last_name`, `email`, `password`, `role`) VALUES
+	(2, 'Sary', 'Zeaiter', 'sary@admin.com', '$2y$10$BfOoUmpQ184aqiqHrcGdjOgbwNtEdZTXVJDHEYDB08S7TUSg/0Rzq', 'admin');
+
+-- Dumping structure for table db_mediatheque.rents
+DROP TABLE IF EXISTS `rents`;
+CREATE TABLE IF NOT EXISTS `rents` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `media_id` int NOT NULL,
+  `date_created` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `date_returned` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  KEY `media_id` (`media_id`),
+  CONSTRAINT `rents_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
+  CONSTRAINT `rents_ibfk_2` FOREIGN KEY (`media_id`) REFERENCES `medias` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table db_mediatheque.rents: ~0 rows (approximately)
+DELETE FROM `rents`;
+
+/*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;

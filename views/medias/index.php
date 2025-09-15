@@ -9,9 +9,9 @@
     <div class="container">
         <div class="media-actions">
             <?php if (is_logged_in()): ?>
-                <a href="<?php echo url('medias/create'); ?>" class="btn btn-pink">
-                    <i class="fas fa-plus"></i> Ajouter un média
-                </a>
+            <a href="<?php echo url('medias/create'); ?>" class="btn btn-pink">
+                ➕ Ajouter un média
+            </a>
             <?php endif; ?>
         </div>
 
@@ -23,10 +23,10 @@
                         ? url($media['image'])
                         : (
                             $media['media_type'] === 'book'
-                            ? url('assets/images/media/book.jpg')
+                            ? url('assets/uploads/covers/book.jpg')
                             : ($media['media_type'] === 'movie'
-                                ? url('assets/images/media/movie.jpg')
-                                : url('assets/images/media/game.jpg'))
+                                ? url('assets/uploads/covers/movie.jpg')
+                                : url('assets/uploads/covers/game.jpg'))
                         );
                     ?>
                     <div class="media-card">
@@ -38,11 +38,11 @@
                         <div class="media-content">
                             <span class="media-type media-type-<?php e($media['media_type']); ?>">
                                 <?php if ($media['media_type'] == 'book'): ?>
-                                    <i class="fas fa-book"></i> Livre
+                                    📚 Livre
                                 <?php elseif ($media['media_type'] == 'movie'): ?>
-                                    <i class="fas fa-film"></i> Film
+                                    🎬 Film
                                 <?php else: ?>
-                                    <i class="fas fa-gamepad"></i> Jeu
+                                    🎮 Jeu
                                 <?php endif; ?>
                             </span>
                             <h3 class="media-title">
@@ -64,10 +64,10 @@
                                 <a href="<?php echo url('medias/show/' . $media['id']); ?>" class="btn btn-pink btn-sm">
                                     Voir détails
                                 </a>
-                                <?php if (is_logged_in()): ?>
-                                    <a href="<?php echo url('medias/edit/' . $media['id']); ?>" class="btn btn-secondary btn-sm">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
+                                <?php if (is_admin()): ?>
+                                <a href="<?php echo url('medias/edit/' . $media['id']); ?>" class="btn btn-secondary btn-sm">
+                                    ✏️
+                                </a>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -77,7 +77,7 @@
         <?php else: ?>
             <div class="empty-state">
                 <div class="empty-state-icon">
-                    <i class="fas fa-folder-open"></i>
+                    📁
                 </div>
                 <h3>Aucun média trouvé</h3>
                 <p>Il n'y a encore aucun média dans notre collection.</p>
