@@ -33,8 +33,8 @@
                     <!-- Liens visibles uniquement si l'utilisateur est connecté -->
                     <li><a href="<?php echo url('rents'); ?>">Mes emprunts</a></li>
                     <?php if (is_user_admin()): ?>
-                        <li><a href="<?php echo url('admin/rents'); ?>">Gestion des emprunts</a></li>
-                        <li><a href="<?php echo url('admin/dashboard') ?>">Dashboard</a></li>
+                        <li><a href="<?php echo url('admin/rents'); ?>">Gestion Emprunts</a></li>
+                        <li><a href="<?php echo url('admin/dashboard') ?>">User Dashboard</a></li>
                     <?php endif ?>
                     <li><a href="<?php echo url('auth/logout'); ?>" class="btn-logout">Déconnexion</a></li>
                 <?php else: ?>

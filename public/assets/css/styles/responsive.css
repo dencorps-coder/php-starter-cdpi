@@ -89,7 +89,7 @@
 /* ===============================
    MOBILE LARGE (481px - 768px)
    =============================== */
-@media (max-width: 768px) {
+@media (max-width: 1065px) {
     .container {
         padding: 0 1rem;
     }

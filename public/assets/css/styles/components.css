@@ -2,361 +2,396 @@
    BOUTONS
    =============================== */
 .btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 500;
-    text-decoration: none;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    line-height: 1.5;
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  line-height: 1.5;
 }
 
 .btn-primary {
-    background: var(--primary-gradient);
-    color: var(--text-color);
-    box-shadow: 0 4px 15px rgba(17, 28, 45, 0.3);
+  background: var(--primary-gradient);
+  color: var(--text-color);
+  box-shadow: 0 4px 15px rgba(17, 28, 45, 0.3);
 }
 
 .btn-primary:hover {
-    background: var(--primary-gradient-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(17, 28, 45, 0.4);
+  background: var(--primary-gradient-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(17, 28, 45, 0.4);
 }
 
 /* Boutons d'action - Style moderne */
 .btn-pink {
-    background: linear-gradient(135deg, #e1007a 0%, #441246 100%);
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 1rem 2.5rem;
-    font-weight: 700;
-    font-size: 1.1rem;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 30px rgba(225, 0, 122, 0.3);
-    position: relative;
-    overflow: hidden;
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
+  background: linear-gradient(135deg, #e1007a 0%, #441246 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 1rem 2.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(225, 0, 122, 0.3);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .btn-pink::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
 }
 
 .btn-pink:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 20px 40px rgba(225, 0, 122, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(225, 0, 122, 0.4);
 }
 
 .btn-pink:hover::before {
-    left: 100%;
+  left: 100%;
 }
 
 .btn-outline {
-    background: transparent;
-    color: var(--text-color);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 25px;
-    padding: 1rem 2.5rem;
-    font-weight: 700;
-    font-size: 1.1rem;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-    text-transform: uppercase;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
+  background: transparent;
+  color: var(--text-color);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  padding: 1rem 2.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
 }
 
+.btn-clear {
+    display: inline-block;
+    color: red;
+    font-size: larger;
+    padding: 0 12px;
+    height: 36px;             /* fixed height */
+    line-height: 36px;        /* same as height -> text centered vertically */
+    border: 1px solid red;    /* optional */
+    border-radius: 6px;       /* optional */
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-clear:link,
+.btn-clear:visited {
+    color: red;
+    text-decoration: none;
+}
+
+/* 
+.btn-clear {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  color: #333;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-clear:hover {
+  background-color: #eaeaea;
+  border-color: #bbb;
+  color: #000;
+}
+
+.btn-clear:active {
+  background-color: #ddd;
+  border-color: #999;
+} */
+
 .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.2) !important;
-    border-color: #e1007a !important;
-    color: #e1007a !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 10px 30px rgba(225, 0, 122, 0.2) !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: #e1007a !important;
+  color: #e1007a !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 30px rgba(225, 0, 122, 0.2) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3) !important;
 }
 
 .btn-sm {
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
 }
 
 .btn-lg {
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
 }
 
 /* ===============================
    FORMULAIRES
    =============================== */
 .form-group {
-    margin-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: var(--text-color);
-}
-
-.form-input,
-.form-select,
-.filter-select {
-    width: 100%;
-    padding: 0.75rem;
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 1rem;
-    background: var(--white);
-    color: var(--primary-1);
-    transition: border-color 0.3s ease;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-color);
 }
 
 .form-input:focus,
 .form-select:focus,
 .filter-select:focus {
-    outline: none;
-    border-color: #e1007a;
-    box-shadow: 0 0 0 3px rgba(225, 0, 122, 0.1);
-    transform: translateY(-2px);
+  outline: none;
+  border-color: #e1007a;
+  box-shadow: 0 0 0 3px rgba(225, 0, 122, 0.1);
+  transform: translateY(-2px);
 }
 
 /* Champs de formulaire - Style glassmorphism moderne */
 .filter-select {
-    background: rgba(255, 255, 255, 0.15) !important;
-    backdrop-filter: blur(15px) !important;
-    border: 2px solid rgba(255, 255, 255, 0.3) !important;
-    border-radius: 15px !important;
-    padding: 0.2rem 0.5rem !important;
-    font-size: 1.1rem !important;
-    font-weight: 600 !important;
-    color: var(--text-color) !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 
-        0 8px 25px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
-    position: relative !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(15px) !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 15px !important;
+  padding: 0.2rem 0.5rem !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--text-color) !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  position: relative !important;
 }
 
 .filter-select::placeholder {
-    color: rgba(255, 255, 255, 0.6) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
 }
 
 .filter-select option {
-    background: rgba(17, 28, 45, 0.95);
-    color: var(--text-color);
-    padding: 0.8rem;
-    border: none;
-    backdrop-filter: blur(10px);
+  background: rgba(17, 28, 45, 0.95);
+  color: var(--text-color);
+  padding: 0.8rem;
+  border: none;
+  backdrop-filter: blur(10px);
 }
 
 /* Labels de formulaire - Style glassmorphism moderne */
 .form-group label {
-    color: var(--text-color);
-    font-weight: 700;
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    position: relative;
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: relative;
 }
 
 .form-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
 }
 
 /* ===============================
    CARTES
    =============================== */
 .media-card {
-    background: var(--white);
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    position: relative;
+  background: var(--white);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
 }
 
 .media-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .media-image-container {
-    position: relative;
-    overflow: hidden;
-    height: 200px;
+  position: relative;
+  overflow: hidden;
+  height: 200px;
 }
 
 .media-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
 .media-card:hover .media-image {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 .media-content {
-    padding: 1.5rem;
+  padding: 1.5rem;
 }
 
 .media-title {
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--primary-1);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--primary-1);
 }
 
 .media-type {
-    color: var(--text-color-secondary);
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
+  color: var(--text-color-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
 }
 
 .media-stock {
-    color: var(--brand);
-    font-weight: 500;
-    margin-bottom: 1rem;
+  color: var(--brand);
+  font-weight: 500;
+  margin-bottom: 1rem;
 }
 
 .media-actions {
-    display: flex;
-    gap: 0.5rem;
-    justify-content: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
 }
 
 /* ===============================
    ALERTES
    =============================== */
 .alert {
-    padding: 1rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-    border-left: 4px solid;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border-left: 4px solid;
 }
 
 .alert-error {
-    background: #fef2f2;
-    color: #dc2626;
-    border-left-color: #dc2626;
+  background: #fef2f2;
+  color: #dc2626;
+  border-left-color: #dc2626;
 }
 
 .alert-success {
-    background: #f0fdf4;
-    color: #16a34a;
-    border-left-color: #16a34a;
+  background: #f0fdf4;
+  color: #16a34a;
+  border-left-color: #16a34a;
 }
 
 .alert-info {
-    background: #eff6ff;
-    color: #2563eb;
-    border-left-color: #2563eb;
+  background: #eff6ff;
+  color: #2563eb;
+  border-left-color: #2563eb;
 }
 
 /* ===============================
    BREADCRUMB
    =============================== */
 .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-    opacity: 0.8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
 }
 
 .breadcrumb a {
-    color: var(--text-color);
-    text-decoration: none;
+  color: var(--text-color);
+  text-decoration: none;
 }
 
 .breadcrumb a:hover {
-    color: var(--white);
+  color: var(--white);
 }
 
 .breadcrumb .separator {
-    color: var(--text-color-secondary);
+  color: var(--text-color-secondary);
 }
 
 /* ===============================
    FILTRES
    =============================== */
 .filters {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap;
-    justify-content: center;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .filter-group label {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-color);
 }
 
 /* ===============================
    PAGINATION
    =============================== */
 .pagination {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
 }
 
 .pagination a,
 .pagination span {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    text-decoration: none;
-    color: var(--text-color);
-    transition: all 0.3s ease;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--text-color);
+  transition: all 0.3s ease;
 }
 
 .pagination a:hover {
-    background: var(--primary-color);
-    color: var(--white);
-    border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
 }
 
 .pagination .current {
-    background: var(--primary-color);
-    color: var(--white);
-    border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: var(--white);
+  border-color: var(--primary-color);
 }
 
 /* ===============================
@@ -365,84 +400,94 @@
 
 /* Bouton de déconnexion - Style rouge */
 .btn-logout {
-    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 25px !important;
-    padding: 0.75rem 1.5rem !important;
-    font-weight: 700 !important;
-    font-size: 0.9rem !important;
-    letter-spacing: 0.5px !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3) !important;
-    position: relative !important;
-    overflow: hidden !important;
-    text-transform: uppercase !important;
-    cursor: pointer !important;
-    text-decoration: none !important;
-    display: inline-block !important;
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.5px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  display: inline-block !important;
 }
 
 .btn-logout::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
 }
 
 .btn-logout:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 15px 35px rgba(220, 53, 69, 0.4) !important;
-    color: white !important;
-    text-decoration: none !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 15px 35px rgba(220, 53, 69, 0.4) !important;
+  color: white !important;
+  text-decoration: none !important;
 }
 
 .btn-logout:hover::before {
-    left: 100%;
+  left: 100%;
 }
 
 /* Bouton de connexion - Style rose */
 .btn-mediatheque {
-    background: linear-gradient(135deg, #e1007a 0%, #441246 100%) !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 25px !important;
-    padding: 0.75rem 1.5rem !important;
-    font-weight: 700 !important;
-    font-size: 0.9rem !important;
-    letter-spacing: 0.5px !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 8px 25px rgba(225, 0, 122, 0.3) !important;
-    position: relative !important;
-    overflow: hidden !important;
-    text-transform: uppercase !important;
-    cursor: pointer !important;
-    text-decoration: none !important;
-    display: inline-block !important;
+  background: linear-gradient(135deg, #e1007a 0%, #441246 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.5px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 8px 25px rgba(225, 0, 122, 0.3) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  display: inline-block !important;
 }
 
 .btn-mediatheque::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
 }
 
 .btn-mediatheque:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 15px 35px rgba(225, 0, 122, 0.4) !important;
-    color: white !important;
-    text-decoration: none !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 15px 35px rgba(225, 0, 122, 0.4) !important;
+  color: white !important;
+  text-decoration: none !important;
 }
 
 .btn-mediatheque:hover::before {
-    left: 100%;
+  left: 100%;
 }

@@ -60,6 +60,8 @@
                 </select>
 
                 <button type="submit" class="btn btn-outline">Filtrer</button>
+                <a href="<?php echo url('home/index'); ?>" class="btn-clear">Effacer les Filtres</a>
+
             </form>
         </div>
 
@@ -123,8 +125,17 @@
 
             <?php if ($data['total_pages'] > 1): ?>
                 <div class="pagination">
+                    <?php
+                    $query_params = [
+                        'q' => $data['query'] ?? '',
+                        'type' => $data['type'] ?? '',
+                        'genre' => $data['genre'] ?? '',
+                        'disponibilite' => $data['disponibilite'] ?? ''
+                    ];
+                    ?>
+
                     <?php if ($data['current_page'] > 1): ?>
-                        <a href="<?php echo url('home/index?page=' . ($data['current_page'] - 1)); ?>"
+                        <a href="<?php echo url('search/index?' . http_build_query(array_merge($query_params, ['page' => $data['current_page'] - 1]))); ?>"
                             class="btn btn-pink">Précédent</a>
                     <?php endif; ?>
 
@@ -132,16 +143,18 @@
                         <?php if ($i == $data['current_page']): ?>
                             <span class="btn btn-pink active"><?php echo $i; ?></span>
                         <?php else: ?>
-                            <a href="<?php echo url('home/index?page=' . $i); ?>" class="btn btn-pink"><?php echo $i; ?></a>
+                            <a href="<?php echo url('search/index?' . http_build_query(array_merge($query_params, ['page' => $i]))); ?>"
+                                class="btn btn-pink"><?php echo $i; ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
 
                     <?php if ($data['current_page'] < $data['total_pages']): ?>
-                        <a href="<?php echo url('home/index?page=' . ($data['current_page'] + 1)); ?>"
+                        <a href="<?php echo url('search/index?' . http_build_query(array_merge($query_params, ['page' => $data['current_page'] + 1]))); ?>"
                             class="btn btn-pink">Suivant</a>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>
+
 
         </div>
     </div>

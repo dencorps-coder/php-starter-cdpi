@@ -82,6 +82,7 @@
     justify-content: center;
     flex-wrap: wrap;
     align-items: stretch;
+    align-items: center;
 }
 
 .filters-form .filter-select {
@@ -368,7 +369,7 @@
     font-weight: 700 !important;
 }
 
-.rent-create-form .filter-select {
+/* .rent-create-form .filter-select {
     background: rgba(255, 255, 255, 0.15) !important;
     color: var(--text-color) !important;
     border: 2px solid rgba(255, 255, 255, 0.3) !important;
@@ -383,7 +384,7 @@
 .rent-create-form .filter-select option {
     background: rgba(17, 28, 45, 0.95) !important;
     color: var(--text-color) !important;
-}
+} */
 
 /* Boutons dans le formulaire - Amélioration de la lisibilité */
 .rent-create-form .btn-outline {
