@@ -106,19 +106,19 @@
     <?php if ($data['total_pages'] > 1): ?>
         <div class="pagination">
             <?php if ($data['current_page'] > 1): ?>
-                <a href="home/index/?page=<?php echo $data['current_page'] - 1; ?>" class="btn btn-pink">Précédent</a>
+                <a href="<?php echo url('home/index?page=' . ($data['current_page'] - 1)); ?>" class="btn btn-pink">Précédent</a>
             <?php endif; ?>
 
             <?php for ($i = 1; $i <= $data['total_pages']; $i++): ?>
                 <?php if ($i == $data['current_page']): ?>
                     <span class="btn btn-pink active"><?php echo $i; ?></span>
                 <?php else: ?>
-                    <a href="?page=<?php echo $i; ?>" class="btn btn-pink"><?php echo $i; ?></a>
+                    <a href="<?php echo url('home/index?page=' . $i); ?>" class="btn btn-pink"><?php echo $i; ?></a>
                 <?php endif; ?>
             <?php endfor; ?>
 
             <?php if ($data['current_page'] < $data['total_pages']): ?>
-                <a href="home/index/?page=<?php echo $data['current_page'] + 1; ?>" class="btn btn-pink">Suivant</a>
+                <a href="<?php echo url('home/index?page=' . ($data['current_page'] + 1)); ?>" class="btn btn-pink">Suivant</a>
             <?php endif; ?>
         </div>
     <?php endif; ?>
